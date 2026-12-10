@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "file_patterns": ["*.user.js"],
+      "mappings": {
+        "<USER>": "github_user",
+        "<USR>": "github_user",
+        "<REPO>": "repo_name"
+      }
+    },
+    {
+      "file_patterns": ["LICENSE"],
+      "mappings": {
+        "<USER>": "github_user",
+        "<USR>": "github_user",
+        "<TE NEVED VAGY GITHUB FELHASZNÁLÓNEVED>": "github_user"
+      }
+    },
+    {
+      "file_patterns": ["README.md"],
+      "mappings": {
+        "<USER>": "github_user",
+        "<REPO>": "repo_name",
+        "<PROJECT_STRUCTURE>": "project_tree",
+        "<PROJECT_STRUCtTURE>": "project_tree"
+      }
+    }
+  ]
+}
+

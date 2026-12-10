@@ -3,6 +3,7 @@ import shutil
 from typing import Callable
 
 from .i18n import I18n
+from .placeholder_engine import PlaceholderEngine
 
 class Snapshotter:
     @staticmethod
@@ -26,9 +27,8 @@ class Snapshotter:
         shutil.copytree(
             src_dir,
             target_dir,
-            ignore=shutil.ignore_patterns("__pycache__", "config.json"),
+            ignore=shutil.ignore_patterns("__pycache__", "config.json", "config-*.json"),
         )
-
         log(i18n.t("snap_created", dir=target_dir))
         return target_dir
 
@@ -40,20 +40,6 @@ class Snapshotter:
         i18n: I18n,
         log: Callable[[str], None],
     ) -> None:
-        candidates = list(target_dir.rglob("*.user.js"))
-        license_file = target_dir / "LICENSE"
-        if license_file.exists():
-            candidates.append(license_file)
-
-        for target_file in candidates:
-            content = target_file.read_text(encoding="utf-8")
-            updated = (
-                content.replace("<USER>", gh_user)
-                .replace("<USR>", gh_user)
-                .replace("<REPO>", repo_name)
-                .replace("<TE NEVED VAGY GITHUB FELHASZNÁLÓNEVED>", gh_user)
-            )
-            if updated != content:
-                target_file.write_text(updated, encoding="utf-8")
-                log(i18n.t("snap_placeholders", file=target_file.name))
+        engine = PlaceholderEngine(target_dir, gh_user, repo_name, i18n, log)
+        engine.process_all()
 
