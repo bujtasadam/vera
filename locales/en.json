@@ -69,6 +69,10 @@
   "gh_push_ok": "[+] Successfully pushed to GitHub! ({url})",
   "gh_no_git": "No initialized .git repository found in directory.",
   "gh_pull_err": "Git pull error:\n{err}",
-  "gh_pull_ok": "[+] Successfully synchronized (git pull) from: {url}"
+  "gh_pull_ok": "[+] Successfully synchronized (git pull) from: {url}",
+  "dlg_import_cfg_title": "Use existing configuration?",
+  "dlg_import_cfg_msg": "No configuration file was found in this version folder.\n\nWould you like to browse and import an existing config file?",
+  "dlg_browse_cfg": "Select an existing config*.json file",
+  "log_cfg_imported": "[+] Existing config imported as: {path}"
 }
 

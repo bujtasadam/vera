@@ -1,0 +1,44 @@
+from pathlib import Path
+from typing import Callable
+
+from .config_locator import ConfigLocator
+from .config_manager import ConfigManager
+from .github_sync import GitHubSync
+from .i18n import I18n
+from .readme_parser import ReadmeParser
+from .snapshotter import Snapshotter
+
+class ReleaseWorkflow:
+    def __init__(self, app_dir: Path, cfg: ConfigManager, i18n: I18n, log: Callable[[str], None]):
+        self.app_dir = app_dir
+        self.cfg = cfg
+        self.i18n = i18n
+        self.log = log
+
+    def execute_push(self, proj: dict, gh_user: str, gh_token: str) -> str:
+        repo = proj["projec-name"]
+        src_dir = Path(proj["project-loc"])
+
+        ver, changelog = ReadmeParser.parse(src_dir / "README.md")
+        if ver:
+            work_dir = Snapshotter.create_version_snapshot(src_dir, ver, self.i18n, self.log)
+            self.cfg.update_project_location(repo, str(work_dir))
+        else:
+            work_dir = src_dir
+            self.log(self.i18n.t("log_no_ver"))
+
+        Snapshotter.inject_placeholders(work_dir, gh_user, repo, self.i18n, self.log)
+        GitHubSync.ensure_repo(gh_user, gh_token, repo, self.i18n, self.log)
+        GitHubSync.push(work_dir, gh_user, gh_token, repo, changelog, ver, self.i18n, self.log)
+
+        if self.cfg.config_path:
+            synced = ConfigLocator.sync_end_version(self.cfg.config_path, self.app_dir, repo)
+            self.cfg.switch_path(synced)
+
+        return ver or "latest"
+
+    def execute_pull(self, proj: dict, gh_user: str, gh_token: str) -> None:
+        repo = proj["projec-name"]
+        work_dir = Path(proj["project-loc"])
+        GitHubSync.pull(work_dir, gh_user, gh_token, repo, self.i18n, self.log)
+

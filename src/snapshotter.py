@@ -26,8 +26,9 @@ class Snapshotter:
         shutil.copytree(
             src_dir,
             target_dir,
-            ignore=shutil.ignore_patterns(".git", "__pycache__", "config.json"),
+            ignore=shutil.ignore_patterns("__pycache__", "config.json"),
         )
+
         log(i18n.t("snap_created", dir=target_dir))
         return target_dir
 

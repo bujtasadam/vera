@@ -145,12 +145,13 @@ class GitHubSync:
                 subprocess.run(["git", "tag", "-f", version], cwd=work_dir, check=True)
 
             push_res = subprocess.run(
-                ["git", "push", "-u", "origin", "main", "--tags"],
+                ["git", "push", "-u", "--force-with-lease", "origin", "main", "--tags"],
                 cwd=work_dir,
                 env=env,
                 capture_output=True,
                 text=True,
             )
+
             if push_res.returncode != 0:
                 raise RuntimeError(i18n.t("gh_push_err", err=push_res.stderr))
             log(i18n.t("gh_push_ok", url=remote_url))
@@ -173,8 +174,18 @@ class GitHubSync:
         subprocess.run(["git", "remote", "set-url", "origin", remote_url], cwd=work_dir, check=True)
 
         with cls._askpass_env(gh_user, gh_token) as env:
-            pull_res = subprocess.run(
-                ["git", "pull", "--rebase", "origin", "main"],
+            subprocess.run(
+                ["git", "fetch", "origin"],
+                cwd=work_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+            if version:
+                subprocess.run(["git", "tag", "-f", version], cwd=work_dir, check=True)
+
+            push_res = subprocess.run(
+                ["git", "push", "-u", "--force-with-lease", "origin", "main", "--tags"],
                 cwd=work_dir,
                 env=env,
                 capture_output=True,

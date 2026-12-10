@@ -69,6 +69,10 @@
   "gh_push_ok": "[+] Sikeres feltöltés a GitHubra! ({url})",
   "gh_no_git": "A mappában még nincs inicializált .git repó.",
   "gh_pull_err": "Git pull hiba:\n{err}",
-  "gh_pull_ok": "[+] Sikeres szinkronizálás (git pull) innen: {url}"
+  "gh_pull_ok": "[+] Sikeres szinkronizálás (git pull) innen: {url}",
+  "dlg_import_cfg_title": "Meglévő konfiguráció használata?",
+  "dlg_import_cfg_msg": "Nem található konfigurációs fájl ebben a verziómappában.\n\nSzeretnél betallózni és átmásolni egy meglévő config fájlt?",
+  "dlg_browse_cfg": "Válassz ki egy meglévő config*.json fájlt",
+  "log_cfg_imported": "[+] Meglévő config átmásolva ezen a néven: {path}"
 }
 

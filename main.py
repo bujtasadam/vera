@@ -5,44 +5,34 @@ import os
 from pathlib import Path
 import sys
 
+from src.config_locator import ConfigLocator
 from src.config_manager import ConfigManager
 from src.crypto_auth import CryptoAuth
-from src.github_sync import GitHubSync
 from src.i18n import I18n
-from src.readme_parser import ReadmeParser
-from src.snapshotter import Snapshotter
+from src.release_workflow import ReleaseWorkflow
 
 APP_DIR = Path(__file__).resolve().parent
-CONFIG_PATH = APP_DIR / "config.json"
 LOCALES_DIR = APP_DIR / "locales"
 
 def run_headless(cfg: ConfigManager, i18n: I18n, project_name: str, action: str) -> int:
     if not cfg.exists():
-        print(f"[ERROR] Missing config.json: {CONFIG_PATH}", file=sys.stderr)
+        print(f"[ERROR] No config-*.json found in: {APP_DIR}", file=sys.stderr)
         return 1
 
     cfg.load()
     proj = cfg.get_project(project_name)
     if not proj:
-        print(f"[ERROR] Project not found in config.json: {project_name}", file=sys.stderr)
+        print(f"[ERROR] Project not found in config: {project_name}", file=sys.stderr)
         return 1
 
     passphrase = os.environ.get("VERA_PASSPHRASE") or getpass.getpass("GPG passphrase: ")
     gh_user, gh_token = CryptoAuth.decrypt_credentials(Path(proj["project-c"]), passphrase)
-    src_dir = Path(proj["project-loc"])
 
+    workflow = ReleaseWorkflow(APP_DIR, cfg, i18n, print)
     if action == "pull":
-        GitHubSync.pull(src_dir, gh_user, gh_token, project_name, i18n, print)
-        return 0
-
-    version, changelog = ReadmeParser.parse(src_dir / "README.md")
-    work_dir = Snapshotter.create_version_snapshot(src_dir, version, i18n, print) if version else src_dir
-    if version:
-        cfg.update_project_location(project_name, str(work_dir))
-
-    Snapshotter.inject_placeholders(work_dir, gh_user, project_name, i18n, print)
-    GitHubSync.ensure_repo(gh_user, gh_token, project_name, i18n, print)
-    GitHubSync.push(work_dir, gh_user, gh_token, project_name, changelog, version, i18n, print)
+        workflow.execute_pull(proj, gh_user, gh_token)
+    else:
+        workflow.execute_push(proj, gh_user, gh_token)
     return 0
 
 def main() -> int:
@@ -52,7 +42,8 @@ def main() -> int:
     parser.add_argument("--action", choices=["push", "pull"], default="push", help="Action in headless mode")
     args = parser.parse_args()
 
-    cfg = ConfigManager(CONFIG_PATH)
+    found_cfg = ConfigLocator.find_in_dir(APP_DIR)
+    cfg = ConfigManager(found_cfg)
     if cfg.exists():
         try:
             cfg.load()
@@ -68,10 +59,10 @@ def main() -> int:
         return run_headless(cfg, i18n, args.project, args.action)
 
     import tkinter as tk
-    from src.gui import VeraApp
+    from src.ui.app_window import VeraApp
 
     root = tk.Tk()
-    VeraApp(root, cfg, i18n)
+    VeraApp(root, APP_DIR, cfg, i18n)
     root.mainloop()
     return 0
 

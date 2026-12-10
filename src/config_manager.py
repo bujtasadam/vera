@@ -1,20 +1,25 @@
 import json
 from pathlib import Path
 
-
 class ConfigManager:
-    def __init__(self, config_path: Path):
+    def __init__(self, config_path: Path | None):
         self.config_path = config_path
         self.data = {"language": None, "projects": []}
 
     def exists(self) -> bool:
-        return self.config_path.exists()
+        return self.config_path is not None and self.config_path.exists()
 
-    def create_empty(self) -> None:
+    def switch_path(self, new_path: Path) -> None:
+        self.config_path = new_path
+
+    def create_empty(self, target_path: Path) -> None:
+        self.config_path = target_path
         self.data = {"language": None, "projects": []}
         self.save()
 
     def load(self) -> dict:
+        if not self.config_path:
+            return self.data
         raw = json.loads(self.config_path.read_text(encoding="utf-8"))
         if not isinstance(raw, dict) or not isinstance(raw.get("projects"), list):
             raw = {"language": None, "projects": []}
@@ -23,6 +28,8 @@ class ConfigManager:
         return self.data
 
     def save(self) -> None:
+        if not self.config_path:
+            return
         self.config_path.write_text(
             json.dumps(self.data, indent=2, ensure_ascii=False),
             encoding="utf-8",

@@ -1,6 +1,6 @@
 # VERA — Versioned Encrypted Release Automator
 
-<!-- CURRENT_VERSION: v1.4.0 -->
+<!-- CURRENT_VERSION: v1.6.0 -->
 
 **VERA** (*Versioned Encrypted Release Automator*) is a lightweight, zero-dependency Python tool for Linux that automates GitHub repository creation, local immutable version snapshotting, placeholder injection, and changelog-driven releases using GPG-encrypted credentials.
 
@@ -36,6 +36,12 @@ vera/
 - **GUI & Headless CLI Support:** Run interactively with Tkinter (`python3 main.py`) or automate via CLI (`python3 main.py --headless --project clara`).
 
 ## Version History
+
+### v1.6.0
+- **UI & Workflow Modularization (`src/ui/`, `src/release_workflow.py`):** Split the monolithic GUI into reusable dialog wrappers (`dialogs.py`), credential prompts (`auth_prompts.py`), project setup wizard (`project_wizard.py`), thin main window (`app_window.py`), and a shared `ReleaseWorkflow` orchestrator for GUI and CLI.
+
+### v1.5.0
+- **Versioned Config Locator (`src/config_locator.py`):** Added automatic discovery, browsing/importing of existing configs, and standardized naming (`config-<project>-<start_ver>-<end_ver>.json`).
 
 ### v1.4.0
 - **Full Backend Localization:** Moved all hardcoded log and error strings from `github_sync.py` and `snapshotter.py` into `locales/en.json` and `locales/hu.json`.
