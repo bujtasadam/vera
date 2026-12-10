@@ -1,5 +1,5 @@
 config.json
+config-*.json
 *.credentials.gpg
 __pycache__/
 *.pyc
-

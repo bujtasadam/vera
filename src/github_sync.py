@@ -185,7 +185,7 @@ class GitHubSync:
                 subprocess.run(["git", "tag", "-f", version], cwd=work_dir, check=True)
 
             push_res = subprocess.run(
-                ["git", "push", "-u", "--force-with-lease", "origin", "main", "--tags"],
+                ["git", "push", "-u", "--force", "origin", "main", "--tags"],
                 cwd=work_dir,
                 env=env,
                 capture_output=True,
