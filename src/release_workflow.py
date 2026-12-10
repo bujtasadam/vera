@@ -26,8 +26,9 @@ class ReleaseWorkflow:
             work_dir = Snapshotter.create_version_snapshot(src_dir, ver, self.i18n, self.log)
             self.cfg.update_project_location(repo, str(work_dir))
 
-            # Ha új verziómappába léptünk, a config-ot is átvisszük és szinkronizáljuk benne a végverziót
             if self.cfg.config_path and work_dir.resolve() != self.app_dir.resolve():
+                for old_cfg in work_dir.glob("config-*.json"):
+                    old_cfg.unlink()
                 copied_cfg = ConfigLocator.import_existing(self.cfg.config_path, work_dir)
                 synced_cfg = ConfigLocator.sync_end_version(copied_cfg, work_dir, repo)
                 self.cfg.switch_path(synced_cfg)
@@ -37,7 +38,6 @@ class ReleaseWorkflow:
             work_dir = src_dir
             self.log(self.i18n.t("log_no_ver"))
 
-        # Ideiglenes staging könyvtár: a lokális forrásfájlokban megmaradnak a kulcsszavak
         with tempfile.TemporaryDirectory(prefix=f"vera_stage_{repo}_") as tmp_root:
             stage_dir = Path(tmp_root) / repo
             shutil.copytree(
@@ -50,7 +50,6 @@ class ReleaseWorkflow:
             GitHubSync.ensure_repo(gh_user, gh_token, repo, self.i18n, self.log)
             GitHubSync.push(stage_dir, gh_user, gh_token, repo, changelog, ver, self.i18n, self.log)
 
-            # Az újonnan létrejött/frissült .git előzményt visszamentjük a lokális verziómappába
             stage_git = stage_dir / ".git"
             work_git = work_dir / ".git"
             if stage_git.exists():
