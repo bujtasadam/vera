@@ -1,0 +1,10 @@
+{
+  "language": "hu",
+  "projects": [
+    {
+      "projec-name": "vera",
+      "project-loc": "/home/adam/src/vera/v1-3-0",
+      "project-c": "/home/adam/src/vera/vera.credentials.gpg"
+    }
+  ]
+}

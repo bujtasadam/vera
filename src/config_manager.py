@@ -1,0 +1,60 @@
+import json
+from pathlib import Path
+
+
+class ConfigManager:
+    def __init__(self, config_path: Path):
+        self.config_path = config_path
+        self.data = {"language": None, "projects": []}
+
+    def exists(self) -> bool:
+        return self.config_path.exists()
+
+    def create_empty(self) -> None:
+        self.data = {"language": None, "projects": []}
+        self.save()
+
+    def load(self) -> dict:
+        raw = json.loads(self.config_path.read_text(encoding="utf-8"))
+        if not isinstance(raw, dict) or not isinstance(raw.get("projects"), list):
+            raw = {"language": None, "projects": []}
+        raw.setdefault("language", None)
+        self.data = raw
+        return self.data
+
+    def save(self) -> None:
+        self.config_path.write_text(
+            json.dumps(self.data, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
+
+    def get_language(self) -> str | None:
+        return self.data.get("language")
+
+    def set_language(self, lang: str) -> None:
+        self.data["language"] = lang
+        if self.exists():
+            self.save()
+
+    def get_projects(self) -> list[dict]:
+        return self.data.get("projects", [])
+
+    def get_project(self, name: str) -> dict | None:
+        for proj in self.get_projects():
+            if proj.get("projec-name") == name:
+                return proj
+        return None
+
+    def upsert_project(self, name: str, loc: str, cred_path: str) -> dict:
+        entry = {"projec-name": name, "project-loc": loc, "project-c": cred_path}
+        self.data["projects"] = [p for p in self.get_projects() if p.get("projec-name") != name]
+        self.data["projects"].append(entry)
+        self.save()
+        return entry
+
+    def update_project_location(self, name: str, new_loc: str) -> None:
+        proj = self.get_project(name)
+        if proj:
+            proj["project-loc"] = new_loc
+            self.save()
+
