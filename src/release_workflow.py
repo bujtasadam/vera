@@ -1,4 +1,6 @@
 from pathlib import Path
+import shutil
+import tempfile
 from typing import Callable
 
 from .config_locator import ConfigLocator
@@ -27,9 +29,26 @@ class ReleaseWorkflow:
             work_dir = src_dir
             self.log(self.i18n.t("log_no_ver"))
 
-        Snapshotter.inject_placeholders(work_dir, gh_user, repo, self.i18n, self.log)
-        GitHubSync.ensure_repo(gh_user, gh_token, repo, self.i18n, self.log)
-        GitHubSync.push(work_dir, gh_user, gh_token, repo, changelog, ver, self.i18n, self.log)
+        # Ideiglenes staging könyvtár: a lokális forrásfájlokban megmaradnak a kulcsszavak
+        with tempfile.TemporaryDirectory(prefix=f"vera_stage_{repo}_") as tmp_root:
+            stage_dir = Path(tmp_root) / repo
+            shutil.copytree(
+                work_dir,
+                stage_dir,
+                ignore=shutil.ignore_patterns("__pycache__", "config.json", "config-*.json"),
+            )
+
+            Snapshotter.inject_placeholders(stage_dir, gh_user, repo, self.i18n, self.log)
+            GitHubSync.ensure_repo(gh_user, gh_token, repo, self.i18n, self.log)
+            GitHubSync.push(stage_dir, gh_user, gh_token, repo, changelog, ver, self.i18n, self.log)
+
+            # Az újonnan létrejött/frissült .git előzményt visszamentjük a lokális verziómappába
+            stage_git = stage_dir / ".git"
+            work_git = work_dir / ".git"
+            if stage_git.exists():
+                if work_git.exists():
+                    shutil.rmtree(work_git)
+                shutil.copytree(stage_git, work_git)
 
         if self.cfg.config_path:
             synced = ConfigLocator.sync_end_version(self.cfg.config_path, self.app_dir, repo)
