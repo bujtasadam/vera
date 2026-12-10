@@ -1,39 +1,12 @@
 # VERA — Versioned Encrypted Release Automator
 
-<!-- CURRENT_VERSION: v1.8.0 -->
+<!-- CURRENT_VERSION: v1.8.1 -->
 
 **VERA** (*Versioned Encrypted Release Automator*) is a lightweight, zero-dependency Python tool for Linux that automates GitHub repository creation, local immutable version snapshotting, placeholder injection, and changelog-driven releases using GPG-encrypted credentials.
 
 ## Project Structure
 ```text
-vera/
-├── locales/
-│   ├── en.json
-│   └── hu.json
-├── src/
-│   ├── ui/
-│   │   ├── __init__.py
-│   │   ├── app_window.py
-│   │   ├── auth_prompts.py
-│   │   ├── dialogs.py
-│   │   └── project_wizard.py
-│   ├── __init__.py
-│   ├── config_locator.py
-│   ├── config_manager.py
-│   ├── crypto_auth.py
-│   ├── error_viewer.py
-│   ├── github_sync.py
-│   ├── i18n.py
-│   ├── placeholder_engine.py
-│   ├── readme_parser.py
-│   ├── release_workflow.py
-│   ├── snapshotter.py
-│   └── tree_generator.py
-├── .gitignore
-├── LICENSE
-├── main.py
-├── placeholders.json
-└── README.md
+`<PROJECT_STRUCTURE>`
 ```
 
 ## Features
@@ -54,34 +27,7 @@ vera/
 - **Placeholder Escape Support (`src/placeholder_engine.py`):** Added backslash escaping (`\<TAG>`) so literal placeholder names in documentation are preserved without triggering self-replacement.
 
 ### v1.7.0
-- **Data-Driven Placeholder Engine (`placeholders.json`, `src/placeholder_engine.py`, `src/tree_generator.py`):** Replaced hardcoded string substitutions with a JSON-configured resolver registry supporting `bujtasadam`, `vera`, and automatic ASCII directory tree generation via `vera/
-├── locales/
-│   ├── en.json
-│   └── hu.json
-├── src/
-│   ├── ui/
-│   │   ├── __init__.py
-│   │   ├── app_window.py
-│   │   ├── auth_prompts.py
-│   │   ├── dialogs.py
-│   │   └── project_wizard.py
-│   ├── __init__.py
-│   ├── config_locator.py
-│   ├── config_manager.py
-│   ├── crypto_auth.py
-│   ├── error_viewer.py
-│   ├── github_sync.py
-│   ├── i18n.py
-│   ├── placeholder_engine.py
-│   ├── readme_parser.py
-│   ├── release_workflow.py
-│   ├── snapshotter.py
-│   └── tree_generator.py
-├── .gitignore
-├── LICENSE
-├── main.py
-├── placeholders.json
-└── README.md`.
+- **Data-Driven Placeholder Engine (`placeholders.json`, `src/placeholder_engine.py`, `src/tree_generator.py`):** Replaced hardcoded string substitutions with a JSON-configured resolver registry supporting `<USER>`, `<REPO>`, and automatic ASCII directory tree generation via `<PROJECT_STRUCTURE>`.
 
 ### v1.6.0
 - **UI & Workflow Modularization (`src/ui/`, `src/release_workflow.py`):** Split the monolithic GUI into reusable dialog wrappers (`dialogs.py`), credential prompts (`auth_prompts.py`), project setup wizard (`project_wizard.py`), thin main window (`app_window.py`), and a shared `ReleaseWorkflow` orchestrator for GUI and CLI.

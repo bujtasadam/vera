@@ -60,13 +60,13 @@ class PlaceholderEngine:
                 updated = content
                 escaped_tokens: dict[str, str] = {}
 
-                # 1. Lépés: Escape-elt tag-ek ideiglenes levédése (\<TAG> -> __ESC_0__)
+                # 1. Lépés: Escape-elt (\<TAG>) és backtickes (`<TAG>`) tag-ek levédése
                 for idx, placeholder in enumerate(mappings.keys()):
-                    escaped_form = f"{self.ESCAPE_PREFIX}{placeholder}"
-                    if escaped_form in updated:
-                        sentinel = f"__VERA_ESC_{idx}__"
-                        escaped_tokens[sentinel] = placeholder
-                        updated = updated.replace(escaped_form, sentinel)
+                    for protected_form in (f"{self.ESCAPE_PREFIX}{placeholder}", f"`{placeholder}`"):
+                        if protected_form in updated:
+                            sentinel = f"__VERA_ESC_{idx}_{len(escaped_tokens)}__"
+                            escaped_tokens[sentinel] = protected_form.lstrip(self.ESCAPE_PREFIX)
+                            updated = updated.replace(protected_form, sentinel)
 
                 # 2. Lépés: Valódi helyőrzők behelyettesítése
                 for placeholder, resolver_name in mappings.items():
