@@ -24,19 +24,24 @@ class ReleaseWorkflow:
         ver, changelog = ReadmeParser.parse(src_dir / "README.md")
         if ver:
             work_dir = Snapshotter.create_version_snapshot(src_dir, ver, self.i18n, self.log)
-            self.cfg.update_project_location(repo, str(work_dir))
+        else:
+            work_dir = src_dir
+            self.log(self.i18n.t("log_no_ver"))
 
-            if self.cfg.config_path and work_dir.resolve() != self.app_dir.resolve():
+        # Config átvitele és átnevezése az új verziómappába (work_dir)
+        if self.cfg.config_path:
+            if work_dir.resolve() != self.cfg.config_path.parent.resolve():
                 for old_cfg in work_dir.glob("config-*.json"):
                     old_cfg.unlink()
                 copied_cfg = ConfigLocator.import_existing(self.cfg.config_path, work_dir)
                 synced_cfg = ConfigLocator.sync_end_version(copied_cfg, work_dir, repo)
                 self.cfg.switch_path(synced_cfg)
-                self.cfg.update_project_location(repo, str(work_dir))
                 self.log(self.i18n.t("log_cfg_imported", path=synced_cfg.name))
-        else:
-            work_dir = src_dir
-            self.log(self.i18n.t("log_no_ver"))
+            else:
+                synced_cfg = ConfigLocator.sync_end_version(self.cfg.config_path, work_dir, repo)
+                self.cfg.switch_path(synced_cfg)
+
+        self.cfg.update_project_location(repo, str(work_dir))
 
         with tempfile.TemporaryDirectory(prefix=f"vera_stage_{repo}_") as tmp_root:
             stage_dir = Path(tmp_root) / repo
@@ -56,10 +61,6 @@ class ReleaseWorkflow:
                 if work_git.exists():
                     shutil.rmtree(work_git)
                 shutil.copytree(stage_git, work_git)
-
-        if self.cfg.config_path:
-            synced = ConfigLocator.sync_end_version(self.cfg.config_path, self.app_dir, repo)
-            self.cfg.switch_path(synced)
 
         return ver or "latest"
 
