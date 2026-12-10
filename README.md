@@ -6,7 +6,34 @@
 
 ## Project Structure
 ```text
-`<PROJECT_STRUCTURE>`
+vera/
+├── locales/
+│   ├── en.json
+│   └── hu.json
+├── src/
+│   ├── ui/
+│   │   ├── __init__.py
+│   │   ├── app_window.py
+│   │   ├── auth_prompts.py
+│   │   ├── dialogs.py
+│   │   └── project_wizard.py
+│   ├── __init__.py
+│   ├── config_locator.py
+│   ├── config_manager.py
+│   ├── crypto_auth.py
+│   ├── error_viewer.py
+│   ├── github_sync.py
+│   ├── i18n.py
+│   ├── placeholder_engine.py
+│   ├── readme_parser.py
+│   ├── release_workflow.py
+│   ├── snapshotter.py
+│   └── tree_generator.py
+├── .gitignore
+├── LICENSE
+├── main.py
+├── placeholders.json
+└── README.md
 ```
 
 ## Features
