@@ -16,18 +16,33 @@ class GitHubSync:
     @staticmethod
     @contextmanager
     def _askpass_env(gh_user: str, gh_token: str):
-        with tempfile.NamedTemporaryFile("w", delete=False, suffix=".sh") as askpass:
-            askpass.write(
-                '#!/bin/sh\n'
-                'case "$1" in\n'
-                '  *Username*) echo "$GH_USER" ;;\n'
-                '  *) echo "$GH_TOKEN" ;;\n'
-                'esac\n'
-            )
+        is_windows = os.name == "nt"
+        suffix = ".bat" if is_windows else ".sh"
+
+        with tempfile.NamedTemporaryFile("w", delete=False, suffix=suffix, encoding="utf-8") as askpass:
+            if is_windows:
+                askpass.write(
+                    '@echo off\r\n'
+                    'echo %~1 | findstr /I "Username" >nul\r\n'
+                    'if %errorlevel%==0 (\r\n'
+                    '  echo %GH_USER%\r\n'
+                    ') else (\r\n'
+                    '  echo %GH_TOKEN%\r\n'
+                    ')\r\n'
+                )
+            else:
+                askpass.write(
+                    '#!/bin/sh\n'
+                    'case "$1" in\n'
+                    '  *Username*) echo "$GH_USER" ;;\n'
+                    '  *) echo "$GH_TOKEN" ;;\n'
+                    'esac\n'
+                )
             askpass_path = Path(askpass.name)
 
         try:
-            askpass_path.chmod(stat.S_IRWXU)
+            if not is_windows:
+                askpass_path.chmod(stat.S_IRWXU)
             env = os.environ.copy()
             env["GIT_ASKPASS"] = str(askpass_path)
             env["GIT_TERMINAL_PROMPT"] = "0"
@@ -141,6 +156,13 @@ class GitHubSync:
             log(i18n.t("gh_no_changes"))
 
         with cls._askpass_env(gh_user, gh_token) as env:
+            subprocess.run(
+                ["git", "fetch", "origin"],
+                cwd=work_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+            )
             if version:
                 subprocess.run(["git", "tag", "-f", version], cwd=work_dir, check=True)
 
@@ -151,7 +173,6 @@ class GitHubSync:
                 capture_output=True,
                 text=True,
             )
-
             if push_res.returncode != 0:
                 raise RuntimeError(i18n.t("gh_push_err", err=push_res.stderr))
             log(i18n.t("gh_push_ok", url=remote_url))
@@ -174,18 +195,8 @@ class GitHubSync:
         subprocess.run(["git", "remote", "set-url", "origin", remote_url], cwd=work_dir, check=True)
 
         with cls._askpass_env(gh_user, gh_token) as env:
-            subprocess.run(
-                ["git", "fetch", "origin"],
-                cwd=work_dir,
-                env=env,
-                capture_output=True,
-                text=True,
-            )
-            if version:
-                subprocess.run(["git", "tag", "-f", version], cwd=work_dir, check=True)
-
-            push_res = subprocess.run(
-                ["git", "push", "-u", "--force", "origin", "main", "--tags"],
+            pull_res = subprocess.run(
+                ["git", "pull", "--rebase", "origin", "main"],
                 cwd=work_dir,
                 env=env,
                 capture_output=True,

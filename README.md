@@ -1,6 +1,6 @@
 # VERA — Versioned Encrypted Release Automator
 
-<!-- CURRENT_VERSION: v1.8.4 -->
+<!-- CURRENT_VERSION: v1.9.0 -->
 
 **VERA** (*Versioned Encrypted Release Automator*) is a lightweight, zero-dependency Python tool for Linux that automates GitHub repository creation, local immutable version snapshotting, placeholder injection, and changelog-driven releases using GPG-encrypted credentials.
 
@@ -45,7 +45,15 @@ vera/
 - **Automated Repo Creation & Changelog Commits:** Creates the public GitHub repository via REST API if missing, extracts the latest version section from `README.md` as the commit message, pushes changes, and tags the release.
 - **GUI & Headless CLI Support:** Run interactively with Tkinter (`python3 main.py`) or automate via CLI (`python3 main.py --headless --project clara`).
 
+## Requirements
+- **Python 3.10+** (includes `tkinter` by default on Windows; on Linux install `python3-tk` if missing)
+- **Linux:** `git` and `gpg`
+- **Windows:** [Git for Windows](https://git-scm.com) (includes both `git.exe` and `gpg.exe` — ensure `usr\bin` is in your system `PATH`, or install [Gpg4win](https://gpg4win.org))
+
 ## Version History
+
+### v1.9.0
+- **Cross-Platform Windows Support (`src/github_sync.py`):** Added native Windows `.bat` `GIT_ASKPASS` credential helper generation alongside POSIX `.sh` scripts, enabling full Linux and Windows compatibility.
 
 ### v1.8.4
 - **Minor bug fix:**
