@@ -81,6 +81,15 @@
   "gpg_cred_missing": "Missing credentials file: {path}",
   "gpg_dec_err": "Invalid passphrase or corrupted GPG file.",
   "dlg_vcs_title": "Version Control System",
-  "dlg_vcs_msg": "Enter the version control system ({options}):"
+  "dlg_vcs_msg": "Enter the version control system ({options}):",
+  "lbl_ver": "Latest version: {val}",
+  "plan_create_cl": "Plan: Extract {count} version(s) from README.md -> Create CHANGELOG.md",
+  "plan_merge_cl": "Plan: Extract {count} version(s) from README.md -> Merge into CHANGELOG.md",
+  "plan_clean_cl": "Status: CHANGELOG.md is clean and up to date ({ver})",
+  "frame_new_release": "New release entry (optional — paste AI or manual notes below)",
+  "lbl_new_ver": "New version:",
+  "lbl_notes_hint": "(e.g. v1.13.0 — inserted in semantic version order)",
+  "log_cl_created": "[+] Extracting {count} version(s) from README.md and creating CHANGELOG.md...",
+  "log_cl_merged": "[+] Merging {count} version(s) from README.md into CHANGELOG.md..."
 }
 

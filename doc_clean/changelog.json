@@ -1,0 +1,9 @@
+{
+  "target_file": "CHANGELOG.md",
+  "header": "# Changelog\n\nAll notable changes to this project will be documented in this file.\n",
+  "version_heading_template": "## [{version}] - {date}",
+  "version_heading_pattern": "(?m)^##\\s+\\[?(v?\\d+\\.\\d+(?:\\.\\d+)?)\\]?(?:\\s*-\\s*(\\d{4}-\\d{2}-\\d{2}))?\\s*$",
+  "bullet_pattern": "^\\s*[-*]\\s+(.+)$",
+  "entry_template": "- {item}"
+}
+

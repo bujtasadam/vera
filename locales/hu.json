@@ -81,6 +81,15 @@
   "gpg_cred_missing": "Hiányzó hitelesítő fájl: {path}",
   "gpg_dec_err": "Hibás jelszó vagy sérült GPG fájl.",
   "dlg_vcs_title": "Verziókezelő rendszer",
-  "dlg_vcs_msg": "Add meg a verziókezelő rendszert ({options}):"
+  "dlg_vcs_msg": "Add meg a verziókezelő rendszert ({options}):",
+  "lbl_ver": "Legfrissebb verzió: {val}",
+  "plan_create_cl": "Terv: {count} verzió kivágása a README.md-ből -> CHANGELOG.md létrehozása",
+  "plan_merge_cl": "Terv: {count} verzió kivágása a README.md-ből -> Összefésülés a CHANGELOG.md-vel",
+  "plan_clean_cl": "Állapot: A CHANGELOG.md tiszta és naprakész ({ver})",
+  "frame_new_release": "Új verzió bejegyzés (opcionális — ide illesztheted az AI vagy saját szöveget)",
+  "lbl_new_ver": "Új verzió:",
+  "lbl_notes_hint": "(pl. v1.13.0 — szemantikus verziósorrendben szúródik be)",
+  "log_cl_created": "[+] {count} verzió kivágása a README.md-ből és CHANGELOG.md létrehozása...",
+  "log_cl_merged": "[+] {count} verzió összefésülése a README.md-ből a CHANGELOG.md-be..."
 }
 

@@ -14,13 +14,14 @@ from src.release_workflow import ReleaseWorkflow
 APP_DIR = Path(__file__).resolve().parent
 LOCALES_DIR = APP_DIR / "locales"
 
-
 def run_headless(
     cfg: ConfigManager,
     cfg_error: Exception | None,
     i18n: I18n,
     project_name: str,
     action: str,
+    new_version: str | None = None,
+    new_notes: str | None = None,
 ) -> int:
     if not cfg.exists():
         print(f"[ERROR] No config-*.json found in: {APP_DIR}", file=sys.stderr)
@@ -42,19 +43,27 @@ def run_headless(
         if action == "pull":
             workflow.execute_pull(proj, gh_user, gh_token)
         else:
-            workflow.execute_push(proj, gh_user, gh_token)
+            workflow.execute_push(
+                proj,
+                gh_user,
+                gh_token,
+                new_version=new_version,
+                new_notes=new_notes,
+            )
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
         return 1
 
     return 0
 
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="VERA — Versioned Encrypted Release Automator")
     parser.add_argument("--headless", action="store_true", help="Run without GUI in terminal mode")
     parser.add_argument("--project", type=str, help="Project name for headless mode")
     parser.add_argument("--action", choices=["push", "pull"], default="push", help="Action in headless mode")
+    parser.add_argument("--version", type=str, help="New release version (e.g. v1.13.0) for headless push")
+    parser.add_argument("--notes", type=str, help="Release notes text for headless push")
+    parser.add_argument("--notes-file", type=Path, help="Path to a text/markdown file containing release notes")
     args = parser.parse_args()
 
     found_cfg = ConfigLocator.find_in_dir(APP_DIR)
@@ -72,7 +81,21 @@ def main() -> int:
         if not args.project:
             print("[ERROR] --project is required in --headless mode!", file=sys.stderr)
             return 1
-        return run_headless(cfg, cfg_error, i18n, args.project, args.action)
+        notes_text = args.notes
+        if args.notes_file:
+            if not args.notes_file.exists():
+                print(f"[ERROR] Notes file not found: {args.notes_file}", file=sys.stderr)
+                return 1
+            notes_text = args.notes_file.read_text(encoding="utf-8")
+        return run_headless(
+            cfg,
+            cfg_error,
+            i18n,
+            args.project,
+            args.action,
+            new_version=args.version,
+            new_notes=notes_text,
+        )
 
     import tkinter as tk
     from src.ui.app_window import VeraApp
@@ -81,7 +104,6 @@ def main() -> int:
     VeraApp(root, APP_DIR, cfg, i18n)
     root.mainloop()
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())

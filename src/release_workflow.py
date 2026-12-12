@@ -6,10 +6,9 @@ from typing import Callable
 from .chpc_sync import ChpcSync
 from .config_locator import ConfigLocator
 from .config_manager import ConfigManager
+from .doc_clean_code.changelog_processor import ChangelogProcessor
 from .i18n import I18n
-from .readme_parser import ReadmeParser
 from .snapshotter import Snapshotter
-
 
 class ReleaseWorkflow:
     def __init__(self, app_dir: Path, cfg: ConfigManager, i18n: I18n, log: Callable[[str], None]):
@@ -18,14 +17,32 @@ class ReleaseWorkflow:
         self.i18n = i18n
         self.log = log
 
-    def execute_push(self, proj: dict, gh_user: str, gh_token: str) -> str:
+    def execute_push(
+        self,
+        proj: dict,
+        gh_user: str,
+        gh_token: str,
+        new_version: str | None = None,
+        new_notes: str | None = None,
+    ) -> str:
         repo = proj["projec-name"]
         src_dir = Path(proj["project-loc"])
         vendor = proj.get("code_hosting_platform", "github")
         vcs = proj.get("version_control_system", "git")
         is_private = bool(proj.get("private", False))
 
-        ver, changelog = ReadmeParser.parse(src_dir / "README.md")
+        plan = ChangelogProcessor.preview_plan(src_dir)
+        if plan["needs_creation"]:
+            self.log(self.i18n.t("log_cl_created", count=plan["extracted_count"]))
+        elif plan["needs_migration"]:
+            self.log(self.i18n.t("log_cl_merged", count=plan["extracted_count"]))
+
+        ver, changelog = ChangelogProcessor.sync_and_add(
+            src_dir,
+            new_version=new_version,
+            new_notes=new_notes,
+        )
+
         if ver:
             work_dir = Snapshotter.create_version_snapshot(src_dir, ver, self.i18n, self.log)
         else:

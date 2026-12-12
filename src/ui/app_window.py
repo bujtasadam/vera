@@ -3,8 +3,8 @@ import tkinter as tk
 from tkinter import ttk
 
 from ..config_manager import ConfigManager
+from ..doc_clean_code.changelog_processor import ChangelogProcessor
 from ..i18n import I18n
-from ..readme_parser import ReadmeParser
 from ..release_workflow import ReleaseWorkflow
 from .auth_prompts import AuthPrompts
 from .dialogs import Dialogs
@@ -16,7 +16,7 @@ class VeraApp:
         self.app_dir = app_dir
         self.cfg = cfg
         self.i18n = i18n
-        self.root.geometry("700x520")
+        self.root.geometry("740x680")
 
         self.auth = AuthPrompts(i18n, self.log)
         self.wizard = ProjectWizard(app_dir, cfg, i18n, self.auth, self.log)
@@ -52,18 +52,37 @@ class VeraApp:
         self.lbl_cred.pack(fill=tk.X)
         self.lbl_ver = tk.Label(self.info_frame, anchor="w", fg="#1a73e8")
         self.lbl_ver.pack(fill=tk.X)
+        self.lbl_doc_plan = tk.Label(self.info_frame, anchor="w", fg="#9a6700", font=("Sans", 9, "bold"))
+        self.lbl_doc_plan.pack(fill=tk.X, pady=(4, 0))
 
-        act = tk.Frame(self.root, padx=12, pady=8)
+        act = tk.Frame(self.root, padx=12, pady=6)
         act.pack(fill=tk.X)
         self.btn_push = tk.Button(act, bg="#1f883d", fg="white", font=("Sans", 10, "bold"), pady=6, command=self._on_push)
         self.btn_push.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(0, 6))
         self.btn_pull = tk.Button(act, bg="#0969da", fg="white", font=("Sans", 10, "bold"), pady=6, command=self._on_pull)
         self.btn_pull.pack(side=tk.LEFT, fill=tk.X, expand=True, padx=(6, 0))
 
-        self.log_frame = tk.LabelFrame(self.root, padx=8, pady=8)
-        self.log_frame.pack(fill=tk.BOTH, expand=True, padx=12, pady=(4, 12))
-        self.log_text = tk.Text(self.log_frame, height=14, state=tk.DISABLED, bg="#18181c", fg="#e6edf3", font=("Monospace", 9))
+        self.log_frame = tk.LabelFrame(self.root, padx=8, pady=6)
+        self.log_frame.pack(fill=tk.BOTH, expand=True, padx=12, pady=4)
+        self.log_text = tk.Text(self.log_frame, height=10, state=tk.DISABLED, bg="#18181c", fg="#e6edf3", font=("Monospace", 9))
         self.log_text.pack(fill=tk.BOTH, expand=True)
+
+        # Új verzió és changelog beviteli doboz az ablak alján
+        self.notes_frame = tk.LabelFrame(self.root, padx=10, pady=8)
+        self.notes_frame.pack(fill=tk.X, padx=12, pady=(4, 12))
+
+        ver_row = tk.Frame(self.notes_frame)
+        ver_row.pack(fill=tk.X, pady=(0, 4))
+        self.lbl_new_ver = tk.Label(ver_row, font=("Sans", 9, "bold"))
+        self.lbl_new_ver.pack(side=tk.LEFT)
+        self.new_ver_var = tk.StringVar()
+        self.entry_new_ver = tk.Entry(ver_row, textvariable=self.new_ver_var, width=16)
+        self.entry_new_ver.pack(side=tk.LEFT, padx=8)
+        self.lbl_notes_hint = tk.Label(ver_row, fg="#57606a", font=("Sans", 8))
+        self.lbl_notes_hint.pack(side=tk.LEFT)
+
+        self.notes_text = tk.Text(self.notes_frame, height=4, font=("Monospace", 9))
+        self.notes_text.pack(fill=tk.X)
 
     def _apply_texts(self):
         t = self.i18n.t
@@ -76,6 +95,9 @@ class VeraApp:
         self.btn_push.config(text=t("btn_push"))
         self.btn_pull.config(text=t("btn_pull"))
         self.log_frame.config(text=t("frame_log"))
+        self.notes_frame.config(text=t("frame_new_release"))
+        self.lbl_new_ver.config(text=t("lbl_new_ver"))
+        self.lbl_notes_hint.config(text=t("lbl_notes_hint"))
         self._on_select()
 
     def _toggle_lang(self):
@@ -126,12 +148,37 @@ class VeraApp:
             self.lbl_loc.config(text=t("lbl_loc", val="-"))
             self.lbl_cred.config(text=t("lbl_cred", val="-"))
             self.lbl_ver.config(text=t("lbl_ver", val="-"))
+            self.lbl_doc_plan.config(text="")
             return
 
-        self.lbl_loc.config(text=t("lbl_loc", val=proj.get("project-loc", "-")))
+        loc_path = Path(proj.get("project-loc", ""))
+        self.lbl_loc.config(text=t("lbl_loc", val=str(loc_path)))
         self.lbl_cred.config(text=t("lbl_cred", val=proj.get("project-c", "-")))
-        ver, _ = ReadmeParser.parse(Path(proj["project-loc"]) / "README.md")
+
+        if not loc_path.exists():
+            self.lbl_ver.config(text=t("lbl_ver", val=t("ver_missing")))
+            self.lbl_doc_plan.config(text="")
+            return
+
+        plan = ChangelogProcessor.preview_plan(loc_path)
+        ver = plan["latest_ver"]
         self.lbl_ver.config(text=t("lbl_ver", val=ver or t("ver_missing")))
+
+        if plan["needs_creation"]:
+            self.lbl_doc_plan.config(
+                text=t("plan_create_cl", count=plan["extracted_count"]),
+                fg="#9a6700",
+            )
+        elif plan["needs_migration"]:
+            self.lbl_doc_plan.config(
+                text=t("plan_merge_cl", count=plan["extracted_count"]),
+                fg="#9a6700",
+            )
+        else:
+            self.lbl_doc_plan.config(
+                text=t("plan_clean_cl", ver=ver or "-"),
+                fg="#1a7f37",
+            )
 
     def _on_push(self):
         t = self.i18n.t
@@ -145,6 +192,9 @@ class VeraApp:
             Dialogs.error(t("dlg_no_dir_title"), t("dlg_no_dir_msg", path=proj["project-loc"]))
             return
 
+        new_ver = self.new_ver_var.get().strip() or None
+        new_notes = self.notes_text.get("1.0", tk.END).strip() or None
+
         self.log("-" * 50)
         self.log(t("log_deploy_start", name=repo))
         creds = self.auth.obtain_credentials(Path(proj["project-c"]))
@@ -153,7 +203,15 @@ class VeraApp:
             return
 
         try:
-            ver = self.workflow.execute_push(proj, creds[0], creds[1])
+            ver = self.workflow.execute_push(
+                proj,
+                creds[0],
+                creds[1],
+                new_version=new_ver,
+                new_notes=new_notes,
+            )
+            self.new_ver_var.set("")
+            self.notes_text.delete("1.0", tk.END)
             self._on_select()
             Dialogs.info(t("dlg_done_title"), t("dlg_push_done", name=repo, ver=ver))
         except Exception as e:
@@ -172,6 +230,7 @@ class VeraApp:
 
         try:
             self.workflow.execute_pull(proj, creds[0], creds[1])
+            self._on_select()
             Dialogs.info(t("dlg_done_title"), t("dlg_pull_done", name=proj["projec-name"]))
         except Exception as e:
             self.log(t("log_err", err=e))

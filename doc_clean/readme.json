@@ -1,0 +1,9 @@
+{
+  "target_file": "README.md",
+  "history_section_pattern": "(?im)^##\\s+(?:Version\\s+History|Changelog|Release\\s+Notes)\\s*$",
+  "next_h2_pattern": "(?m)^##\\s+(?!#)",
+  "version_block_pattern": "(?m)^###\\s+(v?\\d+\\.\\d+(?:\\.\\d+)?)\\s*$",
+  "bullet_pattern": "^\\s*[-*]\\s+(.+)$",
+  "changelog_link_section": "## Changelog\n\nSee [CHANGELOG.md](CHANGELOG.md) for the full release history.\n"
+}
+
