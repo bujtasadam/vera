@@ -5,6 +5,7 @@ from typing import Callable
 from .i18n import I18n
 from .tree_generator import TreeGenerator
 
+
 class PlaceholderEngine:
     ESCAPE_PREFIX = "\\"
 
@@ -34,9 +35,26 @@ class PlaceholderEngine:
         cfg_file = self.target_dir / "placeholders.json"
         if not cfg_file.exists():
             return [
-                {"file_patterns": ["*.user.js"], "mappings": {"<USER>": "github_user", "<USR>": "github_user", "<REPO>": "repo_name"}},
-                {"file_patterns": ["LICENSE"], "mappings": {"<USER>": "github_user", "<USR>": "github_user", "<TE NEVED VAGY GITHUB FELHASZNÁLÓNEVED>": "github_user"}},
-                {"file_patterns": ["README.md"], "mappings": {"<USER>": "github_user", "<REPO>": "repo_name", "<PROJECT_STRUCTURE>": "project_tree", "<PROJECT_STRUCtTURE>": "project_tree"}},
+                {
+                    "file_patterns": ["*.user.js"],
+                    "mappings": {"<USER>": "github_user", "<USR>": "github_user", "<REPO>": "repo_name"},
+                },
+                {
+                    "file_patterns": ["LICENSE"],
+                    "mappings": {
+                        "<USER>": "github_user",
+                        "<USR>": "github_user",
+                        "<YOUR NAME OR GITHUB USERNAME>": "github_user",
+                    },
+                },
+                {
+                    "file_patterns": ["README.md"],
+                    "mappings": {
+                        "<USER>": "github_user",
+                        "<REPO>": "repo_name",
+                        "<PROJECT_STRUCTURE>": "project_tree",
+                    },
+                },
             ]
         data = json.loads(cfg_file.read_text(encoding="utf-8"))
         return data.get("rules", [])
@@ -60,22 +78,19 @@ class PlaceholderEngine:
                 updated = content
                 escaped_tokens: dict[str, str] = {}
 
-                # 1. Lépés: Escape-elt (\<TAG>) és backtickes (`<TAG>`) tag-ek levédése
                 for idx, placeholder in enumerate(mappings.keys()):
                     for protected_form in (f"{self.ESCAPE_PREFIX}{placeholder}", f"`{placeholder}`"):
                         if protected_form in updated:
                             sentinel = f"__VERA_ESC_{idx}_{len(escaped_tokens)}__"
-                            escaped_tokens[sentinel] = protected_form.lstrip(self.ESCAPE_PREFIX)
+                            escaped_tokens[sentinel] = protected_form.removeprefix(self.ESCAPE_PREFIX)
                             updated = updated.replace(protected_form, sentinel)
 
-                # 2. Lépés: Valódi helyőrzők behelyettesítése
                 for placeholder, resolver_name in mappings.items():
                     if placeholder in updated and resolver_name in self.resolvers:
                         if resolver_name not in cache:
                             cache[resolver_name] = self.resolvers[resolver_name]()
                         updated = updated.replace(placeholder, cache[resolver_name])
 
-                # 3. Lépés: Levédett tag-ek visszaállítása nyers formába (<TAG>)
                 for sentinel, original_placeholder in escaped_tokens.items():
                     updated = updated.replace(sentinel, original_placeholder)
 

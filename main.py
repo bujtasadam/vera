@@ -14,26 +14,41 @@ from src.release_workflow import ReleaseWorkflow
 APP_DIR = Path(__file__).resolve().parent
 LOCALES_DIR = APP_DIR / "locales"
 
-def run_headless(cfg: ConfigManager, i18n: I18n, project_name: str, action: str) -> int:
+
+def run_headless(
+    cfg: ConfigManager,
+    cfg_error: Exception | None,
+    i18n: I18n,
+    project_name: str,
+    action: str,
+) -> int:
     if not cfg.exists():
         print(f"[ERROR] No config-*.json found in: {APP_DIR}", file=sys.stderr)
         return 1
+    if cfg_error is not None:
+        print(f"[ERROR] Failed to load config: {cfg_error}", file=sys.stderr)
+        return 1
 
-    cfg.load()
     proj = cfg.get_project(project_name)
     if not proj:
         print(f"[ERROR] Project not found in config: {project_name}", file=sys.stderr)
         return 1
 
-    passphrase = os.environ.get("VERA_PASSPHRASE") or getpass.getpass("GPG passphrase: ")
-    gh_user, gh_token = CryptoAuth.decrypt_credentials(Path(proj["project-c"]), passphrase)
+    try:
+        passphrase = os.environ.get("VERA_PASSPHRASE") or getpass.getpass("GPG passphrase: ")
+        gh_user, gh_token = CryptoAuth.decrypt_credentials(Path(proj["project-c"]), passphrase, i18n)
 
-    workflow = ReleaseWorkflow(APP_DIR, cfg, i18n, print)
-    if action == "pull":
-        workflow.execute_pull(proj, gh_user, gh_token)
-    else:
-        workflow.execute_push(proj, gh_user, gh_token)
+        workflow = ReleaseWorkflow(APP_DIR, cfg, i18n, print)
+        if action == "pull":
+            workflow.execute_pull(proj, gh_user, gh_token)
+        else:
+            workflow.execute_push(proj, gh_user, gh_token)
+    except Exception as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        return 1
+
     return 0
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="VERA — Versioned Encrypted Release Automator")
@@ -44,11 +59,12 @@ def main() -> int:
 
     found_cfg = ConfigLocator.find_in_dir(APP_DIR)
     cfg = ConfigManager(found_cfg)
+    cfg_error: Exception | None = None
     if cfg.exists():
         try:
             cfg.load()
-        except Exception:
-            pass
+        except Exception as exc:
+            cfg_error = exc
 
     i18n = I18n(LOCALES_DIR, cfg.get_language())
 
@@ -56,7 +72,7 @@ def main() -> int:
         if not args.project:
             print("[ERROR] --project is required in --headless mode!", file=sys.stderr)
             return 1
-        return run_headless(cfg, i18n, args.project, args.action)
+        return run_headless(cfg, cfg_error, i18n, args.project, args.action)
 
     import tkinter as tk
     from src.ui.app_window import VeraApp
@@ -65,6 +81,7 @@ def main() -> int:
     VeraApp(root, APP_DIR, cfg, i18n)
     root.mainloop()
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -1,11 +1,13 @@
 from pathlib import Path
 from typing import Callable
 
+from ..chpc_sync import ChpcSync
 from ..config_locator import ConfigLocator
 from ..config_manager import ConfigManager
 from ..i18n import I18n
 from .auth_prompts import AuthPrompts
 from .dialogs import Dialogs
+
 
 class ProjectWizard:
     def __init__(
@@ -21,6 +23,13 @@ class ProjectWizard:
         self.i18n = i18n
         self.auth = auth
         self.log = log
+
+    def _detect_platforms(self) -> list[str]:
+        if ChpcSync.PLATFORMS_DIR.exists():
+            found = sorted(p.stem.lower() for p in ChpcSync.PLATFORMS_DIR.glob("*.json"))
+            if found:
+                return found
+        return ["github"]
 
     def ensure_initial_config(self) -> bool:
         t = self.i18n.t
@@ -67,12 +76,34 @@ class ProjectWizard:
             if not pcred:
                 return None
 
+        platforms = self._detect_platforms()
+        if len(platforms) > 1:
+            chosen = Dialogs.ask_text(
+                t("dlg_platform_title"),
+                t("dlg_platform_msg", options=", ".join(platforms)),
+            )
+            if not chosen:
+                return None
+            platform = chosen.strip().lower()
+            if platform not in platforms:
+                platform = platforms[0]
+        else:
+            platform = platforms[0]
+
+        is_private = Dialogs.ask_yes_no(t("dlg_private_title"), t("dlg_private_msg", name=pname))
+
         if self.cfg.config_path and "-default-" in self.cfg.config_path.name:
             renamed = ConfigLocator.build_target_path(self.app_dir, pname)
             self.cfg.config_path.rename(renamed)
             self.cfg.switch_path(renamed)
 
-        self.cfg.upsert_project(pname, str(ploc), str(pcred))
+        self.cfg.upsert_project(
+            pname,
+            str(ploc),
+            str(pcred),
+            code_hosting_platform=platform,
+            private=is_private,
+        )
         self.log(t("log_proj_saved", name=pname))
 
         if not pcred.exists():

@@ -5,10 +5,19 @@ import shutil
 
 from .readme_parser import ReadmeParser
 
+
 class ConfigLocator:
     PATTERN = re.compile(
         r"^config-(?P<proj>.+?)-(?P<start>v\d+-\d+(?:-\d+)?)-(?P<end>v\d+-\d+(?:-\d+)?)\.json$"
     )
+
+    @classmethod
+    def _version_sort_key(cls, path: Path) -> tuple:
+        m = cls.PATTERN.match(path.name)
+        if not m:
+            return (0, (0, 0, 0), path.name)
+        end_parts = tuple(int(x) for x in m.group("end").lstrip("v").split("-"))
+        return (1, end_parts, path.name)
 
     @staticmethod
     def _ver_slug(readme_path: Path) -> str:
@@ -17,7 +26,7 @@ class ConfigLocator:
 
     @classmethod
     def find_in_dir(cls, app_dir: Path) -> Path | None:
-        matches = sorted(app_dir.glob("config-*.json"))
+        matches = sorted(app_dir.glob("config-*.json"), key=cls._version_sort_key)
         if matches:
             return matches[-1]
         legacy = app_dir / "config.json"

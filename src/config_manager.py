@@ -52,8 +52,23 @@ class ConfigManager:
                 return proj
         return None
 
-    def upsert_project(self, name: str, loc: str, cred_path: str) -> dict:
-        entry = {"projec-name": name, "project-loc": loc, "project-c": cred_path}
+    def upsert_project(
+        self,
+        name: str,
+        loc: str,
+        cred_path: str,
+        code_hosting_platform: str = "github",
+        private: bool = False,
+    ) -> dict:
+        existing = self.get_project(name) or {}
+        entry = {
+            **existing,
+            "projec-name": name,
+            "project-loc": loc,
+            "project-c": cred_path,
+            "code_hosting_platform": code_hosting_platform,
+            "private": private,
+        }
         self.data["projects"] = [p for p in self.get_projects() if p.get("projec-name") != name]
         self.data["projects"].append(entry)
         self.save()

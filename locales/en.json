@@ -73,6 +73,12 @@
   "dlg_import_cfg_title": "Use existing configuration?",
   "dlg_import_cfg_msg": "No configuration file was found in this version folder.\n\nWould you like to browse and import an existing config file?",
   "dlg_browse_cfg": "Select an existing config*.json file",
-  "log_cfg_imported": "[+] Existing config imported as: {path}"
+  "log_cfg_imported": "[+] Existing config imported as: {path}",
+  "snap_updated": "[+] Existing version snapshot updated: {dir}",
+  "gh_remote_ahead": "Remote 'main' branch has newer commits. Run Pull first!",
+  "gh_tag_exists": "Tag '{tag}' already exists on a different commit in the remote repository.",
+  "gpg_enc_err": "GPG encryption error: {err}",
+  "gpg_cred_missing": "Missing credentials file: {path}",
+  "gpg_dec_err": "Invalid passphrase or corrupted GPG file."
 }
 

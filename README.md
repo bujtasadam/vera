@@ -1,16 +1,24 @@
 # VERA — Versioned Encrypted Release Automator
 
-<!-- CURRENT_VERSION: v1.9.0 -->
+<!-- CURRENT_VERSION: v1.11.0 -->
 
 **VERA** (*Versioned Encrypted Release Automator*) is a lightweight, zero-dependency Python tool for Linux that automates GitHub repository creation, local immutable version snapshotting, placeholder injection, and changelog-driven releases using GPG-encrypted credentials.
 
 ## Project Structure
 ```text
 vera/
+├── code_hosting_platform/
+│   ├── askpass/
+│   │   ├── askpass.bat
+│   │   └── askpass.sh
+│   ├── __init__.py
+│   └── github.json
 ├── locales/
 │   ├── en.json
 │   └── hu.json
 ├── src/
+│   ├── code_hosting_platform_code/
+│   │   └── github_sync.py
 │   ├── ui/
 │   │   ├── __init__.py
 │   │   ├── app_window.py
@@ -18,18 +26,17 @@ vera/
 │   │   ├── dialogs.py
 │   │   └── project_wizard.py
 │   ├── __init__.py
+│   ├── chpc_sync.py
 │   ├── config_locator.py
 │   ├── config_manager.py
 │   ├── crypto_auth.py
 │   ├── error_viewer.py
-│   ├── github_sync.py
 │   ├── i18n.py
 │   ├── placeholder_engine.py
 │   ├── readme_parser.py
 │   ├── release_workflow.py
 │   ├── snapshotter.py
 │   └── tree_generator.py
-├── .gitignore
 ├── LICENSE
 ├── main.py
 ├── placeholders.json
@@ -51,6 +58,22 @@ vera/
 - **Windows:** [Git for Windows](https://git-scm.com) (includes both `git.exe` and `gpg.exe` — ensure `usr\bin` is in your system `PATH`, or install [Gpg4win](https://gpg4win.org))
 
 ## Version History
+
+### v1.11.0
+
+- **Plugin-Based Code Hosting Architecture (`code_hosting_platform/`, `src/chpc_sync.py`, `src/code_hosting_platform_code/`):** Refactored hardcoded GitHub API logic into a vendor-agnostic `ChpcSync` dispatcher paired with JSON platform specifications (`code_hosting_platform/github.json`) and modular provider drivers (`github_sync.py`), enabling future multi-platform support without modifying core workflows.
+- **Externalized Cross-Platform `GIT_ASKPASS` Templates (`code_hosting_platform/askpass/`):** Moved POSIX `.sh` and Windows `.bat` credential helper scripts out of Python string literals into standalone template files with delayed variable expansion (`!GH_TOKEN!`).
+- **Private Repository & Platform Selection (`src/ui/project_wizard.py`, `src/config_manager.py`, `src/release_workflow.py`):** Added per-project `code_hosting_platform` selection and `private` visibility prompts during project setup, persisted in `config-*.json`.
+- **Safe Git Sync & Tag Protection (`src/chpc_sync.py`):** Replaced blind `--force` pushes with `--force-with-lease`, added pre-push remote ahead detection (`HEAD..origin/main`) to prevent overwriting unpulled commits, and blocked silent tag overwrites on differing commits.
+- **In-Place Snapshot Updates & Secret Filtering (`src/snapshotter.py`, `src/release_workflow.py`):** Updated existing version snapshots cleanly while preserving `.git` and `config-*.json`, and enforced built-in exclusion rules for sensitive files (`.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.credentials.gpg`) across both snapshots and staging builds.
+- **Numeric Version Sorting, Tree Safety & Full Localization (`src/config_locator.py`, `src/tree_generator.py`, `src/crypto_auth.py`, `src/i18n.py`, `src/placeholder_engine.py`, `main.py`):** Fixed semantic numeric sorting for multi-digit version configs (`v1-10-0` after `v1-9-0`), prevented symlink recursion loops, localized GPG errors, fixed empty-locale safety, replaced `lstrip` with `removeprefix`, and hardened headless CLI error handling.
+
+### v1.10.0
+
+- **Safe Git Push & Tag Protection (`src/github_sync.py`):** Replaced blind `--force` push with `--force-with-lease`, added pre-push remote ahead detection (`HEAD..origin/main`) to prevent overwriting unpulled commits, prevented silent tag overwrites on differing commits, and hardened Windows `.bat` `GIT_ASKPASS` handling with delayed variable expansion.
+- **Snapshot Refresh & Secret Filtering (`src/snapshotter.py`):** Updated existing version snapshots in place while preserving `.git` and `config-*.json`, and added built-in exclusion rules for sensitive files (`.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.credentials.gpg`).
+- **Numeric Version Sorting & Tree Safety (`src/config_locator.py`, `src/tree_generator.py`):** Fixed semantic/numeric sorting for multi-digit version configs (e.g., `v1-10-0` after `v1-9-0`) and prevented infinite recursion on directory symlinks.
+- **Full Error Localization & CLI Hardening (`src/crypto_auth.py`, `src/i18n.py`, `src/placeholder_engine.py`, `main.py`):** Localized GPG error messages, fixed empty-locale division safety, replaced `lstrip` with `removeprefix` for placeholder escaping, and unified headless CLI config error handling.
 
 ### v1.9.0
 - **Cross-Platform Windows Support (`src/github_sync.py`):** Added native Windows `.bat` `GIT_ASKPASS` credential helper generation alongside POSIX `.sh` scripts, enabling full Linux and Windows compatibility.
@@ -99,6 +122,11 @@ Bug fix create new `config-*.json`.
 
 ### v1.0.0
 - **Initial Release:** Basic Tkinter GUI with `config.json` management, GPG credential storage, and GitHub API repository creation.
+
+## Security Notes
+
+- **Sensitive Files:** VERA automatically excludes `config*.json`, `.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, and `*.credentials.gpg` during snapshotting, though maintaining a project-level `.gitignore` is still recommended.
+- **Headless Automation:** In CI/headless mode, setting `VERA_PASSPHRASE` bypasses interactive GPG prompts; ensure environment variables are scoped securely, as process environments may be visible to same-user processes on shared systems.
 
 ## License
 Distributed under the MIT License. See `LICENSE` for more information.

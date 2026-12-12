@@ -73,6 +73,13 @@
   "dlg_import_cfg_title": "Meglévő konfiguráció használata?",
   "dlg_import_cfg_msg": "Nem található konfigurációs fájl ebben a verziómappában.\n\nSzeretnél betallózni és átmásolni egy meglévő config fájlt?",
   "dlg_browse_cfg": "Válassz ki egy meglévő config*.json fájlt",
-  "log_cfg_imported": "[+] Meglévő config átmásolva ezen a néven: {path}"
+  "log_cfg_imported": "[+] Meglévő config átmásolva ezen a néven: {path}",
+  "snap_updated": "[+] Meglévő verzió-pillanatkép frissítve: {dir}",
+  "gh_remote_ahead": "A távoli 'main' ág újabb commitokat tartalmaz. Futtass előbb egy Pull műveletet!",
+  "gh_tag_exists": "A '{tag}' verzió címke már létezik egy másik commiton a távoli repóban.",
+  "gpg_enc_err": "GPG titkosítási hiba: {err}",
+  "gpg_cred_missing": "Hiányzó hitelesítő fájl: {path}",
+  "gpg_dec_err": "Hibás jelszó vagy sérült GPG fájl."
+
 }
 

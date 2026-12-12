@@ -1,0 +1,22 @@
+{
+  "platform": "github",
+  "remote_url_template": "https://github.com/{user}/{repo}.git",
+  "noreply_email_template": "{user}@users.noreply.github.com",
+  "api_base": "https://api.github.com",
+  "repo_check_endpoint": "/repos/{user}/{repo}",
+  "repo_create_endpoint": "/user/repos",
+  "headers": {
+    "Accept": "application/vnd.github+json",
+    "User-Agent": "VERA-Release-Automator"
+  },
+  "auth_header_template": "Bearer {token}",
+  "create_payload": {
+    "name_key": "name",
+    "private_key": "private",
+    "description_key": "description",
+    "description_template": "{repo} - Automated release via VERA"
+  },
+  "already_exists_status": 422,
+  "already_exists_substring": "already exists"
+}
+

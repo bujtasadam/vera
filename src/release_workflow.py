@@ -3,12 +3,13 @@ import shutil
 import tempfile
 from typing import Callable
 
+from .chpc_sync import ChpcSync
 from .config_locator import ConfigLocator
 from .config_manager import ConfigManager
-from .github_sync import GitHubSync
 from .i18n import I18n
 from .readme_parser import ReadmeParser
 from .snapshotter import Snapshotter
+
 
 class ReleaseWorkflow:
     def __init__(self, app_dir: Path, cfg: ConfigManager, i18n: I18n, log: Callable[[str], None]):
@@ -20,6 +21,8 @@ class ReleaseWorkflow:
     def execute_push(self, proj: dict, gh_user: str, gh_token: str) -> str:
         repo = proj["projec-name"]
         src_dir = Path(proj["project-loc"])
+        vendor = proj.get("code_hosting_platform", "github")
+        is_private = bool(proj.get("private", False))
 
         ver, changelog = ReadmeParser.parse(src_dir / "README.md")
         if ver:
@@ -48,12 +51,30 @@ class ReleaseWorkflow:
             shutil.copytree(
                 work_dir,
                 stage_dir,
-                ignore=shutil.ignore_patterns("__pycache__", "config.json", "config-*.json"),
+                ignore=shutil.ignore_patterns(*Snapshotter.SENSITIVE_PATTERNS),
             )
 
             Snapshotter.inject_placeholders(stage_dir, gh_user, repo, self.i18n, self.log)
-            GitHubSync.ensure_repo(gh_user, gh_token, repo, self.i18n, self.log)
-            GitHubSync.push(stage_dir, gh_user, gh_token, repo, changelog, ver, self.i18n, self.log)
+            ChpcSync.ensure_repo(
+                gh_user,
+                gh_token,
+                repo,
+                self.i18n,
+                self.log,
+                private=is_private,
+                vendor=vendor,
+            )
+            ChpcSync.push(
+                stage_dir,
+                gh_user,
+                gh_token,
+                repo,
+                changelog,
+                ver,
+                self.i18n,
+                self.log,
+                vendor=vendor,
+            )
 
             stage_git = stage_dir / ".git"
             work_git = work_dir / ".git"
@@ -67,5 +88,6 @@ class ReleaseWorkflow:
     def execute_pull(self, proj: dict, gh_user: str, gh_token: str) -> None:
         repo = proj["projec-name"]
         work_dir = Path(proj["project-loc"])
-        GitHubSync.pull(work_dir, gh_user, gh_token, repo, self.i18n, self.log)
+        vendor = proj.get("code_hosting_platform", "github")
+        ChpcSync.pull(work_dir, gh_user, gh_token, repo, self.i18n, self.log, vendor=vendor)
 
