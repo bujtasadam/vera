@@ -54,7 +54,12 @@ class VeraApp:
     def _apply_theme_and_texts(self) -> None:
         t = self.i18n.t
         self.root.title(t("app_title"))
-        self.top_bar.apply_texts(self.i18n)
+        self.top_bar.apply_texts(
+            self.i18n,
+            current_theme=self.themes.current,
+            results=self.themes.results,
+            menu_colors=self.themes.menu_colors(),
+        )
         self.info_panel.apply_texts(self.i18n)
         self.log_panel.apply_texts(self.i18n)
         self.notes_panel.apply_texts(self.i18n)

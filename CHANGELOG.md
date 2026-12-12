@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.15.1] - 2026-12-12
+
+- **Adaptive Theme Button & Styled Dropdown Menu (`src/ui/top_bar.py`, `src/ui/theme_loader.py`):** Kept the one-click light/dark toggle button when only the two default themes are present, switching automatically to the validation dropdown menu when custom or invalid themes are detected, and styled the dropdown menu to match the active theme palette.
+
 ## [v1.15.0] - 2026-12-12
 
 - **Sandboxed Tcl Theme Validator (`src/ui/theme_validator.py`):** Added isolated Tcl sandbox validation for custom `.tcl` themes in `themes/`, detecting syntax errors or missing theme declarations before loading and falling back safely to the system default theme if the directory is missing, empty, or corrupted.

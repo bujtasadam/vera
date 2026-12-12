@@ -25,6 +25,10 @@ class ThemeLoader:
     def valid_themes(self) -> list[str]:
         return [r.name for r in self.results if r.valid]
 
+    def is_simple_pair(self) -> bool:
+        """True, ha pontosan 2 érvényes téma van és nincs egyetlen hibás fájl sem."""
+        return len(self.results) == 2 and len(self.valid_themes()) == 2
+
     def _fallback_to_system(self) -> str:
         fallback = "clam" if "clam" in self.style.theme_names() else self._system_default
         self.style.theme_use(fallback)
@@ -78,4 +82,15 @@ class ThemeLoader:
             except tk.TclError:
                 pass
         return defaults
+
+    def menu_colors(self) -> dict[str, str]:
+        bg = self.style.lookup("TFrame", "background") or "#f6f8fa"
+        fg = self.style.lookup("TLabel", "foreground") or "#1f2328"
+        active_bg = self.style.lookup("TButton", "background", ("active",)) or "#dce2e8"
+        return {
+            "bg": bg,
+            "fg": fg,
+            "activebackground": active_bg,
+            "activeforeground": fg,
+        }
 

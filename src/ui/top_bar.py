@@ -22,6 +22,8 @@ class TopBar(ttk.Frame):
         self.on_recheck_themes = on_recheck_themes
         self._menu_errors: dict[int, str] = {}
         self._tooltip: tk.Toplevel | None = None
+        self._last_results: list[ThemeValidationResult] = []
+        self._current_theme: str = "vera_light"
 
         self.lbl_proj = ttk.Label(self, style="Bold.TLabel")
         self.lbl_proj.pack(side=tk.LEFT)
@@ -40,24 +42,59 @@ class TopBar(ttk.Frame):
         self.btn_lang = ttk.Button(self, width=4, command=on_toggle_lang)
         self.btn_lang.pack(side=tk.RIGHT, padx=(4, 0))
 
-        self.btn_theme = ttk.Button(self, command=self._open_theme_menu)
+        self.btn_theme = ttk.Button(self, command=self._on_theme_btn_click)
         self.btn_theme.pack(side=tk.RIGHT)
 
         self.theme_menu = tk.Menu(self, tearoff=0)
         self.theme_menu.bind("<<MenuSelect>>", self._on_menu_hover)
         self.theme_menu.bind("<Unmap>", lambda _e: self._hide_tooltip())
 
-    def apply_texts(self, i18n: I18n) -> None:
+    def _is_simple_mode(self) -> bool:
+        valid = [r for r in self._last_results if r.valid]
+        return len(self._last_results) == 2 and len(valid) == 2
+
+    def apply_texts(
+        self,
+        i18n: I18n,
+        current_theme: str,
+        results: list[ThemeValidationResult],
+        menu_colors: dict[str, str],
+    ) -> None:
         self._i18n = i18n
+        self._current_theme = current_theme
+        self._last_results = results
+
         self.lbl_proj.config(text=i18n.t("lbl_project"))
         self.btn_new.config(text=i18n.t("btn_new_project"))
         self.btn_reload.config(text=i18n.t("btn_reload"))
         self.btn_lang.config(text=i18n.t("lang_btn"))
-        self.btn_theme.config(text=i18n.t("btn_themes"))
+
+        self.theme_menu.config(
+            bg=menu_colors["bg"],
+            fg=menu_colors["fg"],
+            activebackground=menu_colors["activebackground"],
+            activeforeground=menu_colors["activeforeground"],
+        )
+
+        if self._is_simple_mode():
+            is_dark = "dark" in current_theme.lower()
+            self.btn_theme.config(text="☀" if is_dark else "🌙", width=4)
+        else:
+            self.btn_theme.config(text=i18n.t("btn_themes"), width=0)
+
+    def _on_theme_btn_click(self) -> None:
+        self._last_results = self.on_recheck_themes()
+        if self._is_simple_mode():
+            valid_names = [r.name for r in self._last_results if r.valid]
+            next_theme = valid_names[1] if valid_names[0] == self._current_theme else valid_names[0]
+            self.on_select_theme(next_theme)
+        else:
+            self._open_theme_menu()
 
     def _open_theme_menu(self) -> None:
         self._hide_tooltip()
         results = self.on_recheck_themes()
+        self._last_results = results
         self.theme_menu.delete(0, tk.END)
         self._menu_errors.clear()
 
@@ -67,17 +104,18 @@ class TopBar(ttk.Frame):
         else:
             for idx, res in enumerate(results):
                 if res.valid:
+                    prefix = "✓ " if res.name == self._current_theme else "   "
                     self.theme_menu.add_command(
-                        label=f"✓  {res.name}",
-                        foreground="#1a7f37",
-                        activeforeground="#116329",
+                        label=f"{prefix}{res.name}",
+                        foreground="#2ea043",
+                        activeforeground="#3fb950",
                         command=lambda n=res.name: self.on_select_theme(n),
                     )
                 else:
                     self.theme_menu.add_command(
                         label=f"✗  {res.name}",
-                        foreground="#cf222e",
-                        disabledforeground="#cf222e",
+                        foreground="#f85149",
+                        disabledforeground="#f85149",
                         state=tk.DISABLED,
                     )
                     self._menu_errors[idx] = res.error
