@@ -36,7 +36,8 @@ class VeraApp:
             on_select=self._on_select,
             on_new=self._on_add_project,
             on_reload=self._reload,
-            on_toggle_theme=self._toggle_theme,
+            on_select_theme=self._on_select_theme,
+            on_recheck_themes=self.themes.rescan,
             on_toggle_lang=self._toggle_lang,
         )
         self.top_bar.pack(fill=tk.X)
@@ -53,8 +54,7 @@ class VeraApp:
     def _apply_theme_and_texts(self) -> None:
         t = self.i18n.t
         self.root.title(t("app_title"))
-        is_dark = self.themes.current == "vera_dark"
-        self.top_bar.apply_texts(self.i18n, is_dark)
+        self.top_bar.apply_texts(self.i18n)
         self.info_panel.apply_texts(self.i18n)
         self.log_panel.apply_texts(self.i18n)
         self.notes_panel.apply_texts(self.i18n)
@@ -64,9 +64,9 @@ class VeraApp:
         self.notes_panel.apply_theme_colors(colors)
         self._on_select()
 
-    def _toggle_theme(self) -> None:
-        new_theme = self.themes.toggle()
-        self.cfg.set_theme(new_theme)
+    def _on_select_theme(self, theme_name: str) -> None:
+        applied = self.themes.apply(theme_name)
+        self.cfg.set_theme(applied)
         self._apply_theme_and_texts()
 
     def _toggle_lang(self) -> None:

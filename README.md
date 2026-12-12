@@ -36,6 +36,7 @@ vera/
 │   │   ├── project_wizard.py
 │   │   ├── release_notes_panel.py
 │   │   ├── theme_loader.py
+│   │   ├── theme_validator.py
 │   │   └── top_bar.py
 │   ├── version_control_system_code/
 │   │   └── git_driver.py

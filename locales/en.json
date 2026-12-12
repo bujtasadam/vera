@@ -90,6 +90,9 @@
   "lbl_new_ver": "New version:",
   "lbl_notes_hint": "(e.g. v1.13.0 — inserted in semantic version order)",
   "log_cl_created": "[+] Extracting {count} version(s) from README.md and creating CHANGELOG.md...",
-  "log_cl_merged": "[+] Merging {count} version(s) from README.md into CHANGELOG.md..."
+  "log_cl_merged": "[+] Merging {count} version(s) from README.md into CHANGELOG.md...",
+  "btn_themes": "Themes ▾",
+  "theme_none_found": "(No .tcl themes found — system default)",
+  "theme_recheck": "↻ Re-validate themes"
 }
 

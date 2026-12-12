@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.15.0] - 2026-12-12
+
+- **Sandboxed Tcl Theme Validator (`src/ui/theme_validator.py`):** Added isolated Tcl sandbox validation for custom `.tcl` themes in `themes/`, detecting syntax errors or missing theme declarations before loading and falling back safely to the system default theme if the directory is missing, empty, or corrupted.
+- **Dynamic Theme Dropdown & Error Tooltips (`src/ui/top_bar.py`, `src/ui/theme_loader.py`):** Replaced the binary theme toggle with a dynamic dropdown menu listing valid themes in green, invalid themes as disabled red entries with hover error tooltips, and an on-demand theme re-validation trigger.
+
 ## [v1.14.1] - 2026-12-12
 
 - **Persistent Theme Selection (`src/config_manager.py`, `src/ui/app_window.py`):** Saved the active UI theme (`vera_light` or `vera_dark`) in `config-*.json` so the chosen appearance persists across sessions.

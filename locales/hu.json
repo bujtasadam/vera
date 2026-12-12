@@ -90,6 +90,9 @@
   "lbl_new_ver": "Új verzió:",
   "lbl_notes_hint": "(pl. v1.13.0 — szemantikus verziósorrendben szúródik be)",
   "log_cl_created": "[+] {count} verzió kivágása a README.md-ből és CHANGELOG.md létrehozása...",
-  "log_cl_merged": "[+] {count} verzió összefésülése a README.md-ből a CHANGELOG.md-be..."
+  "log_cl_merged": "[+] {count} verzió összefésülése a README.md-ből a CHANGELOG.md-be...",
+  "btn_themes": "Témák ▾",
+  "theme_none_found": "(Nincs elérhető .tcl téma — alapértelmezett)",
+  "theme_recheck": "↻ Témák újraellenőrzése"
 }
 
