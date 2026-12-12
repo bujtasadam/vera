@@ -97,6 +97,9 @@
   "dlg_gh_tok_confirm": "Confirm Personal Access Token (enter again):",
   "dlg_tok_mismatch": "The two tokens do not match! Please try again.",
   "dlg_gpg_new_confirm": "Confirm GPG master passphrase (enter again):",
-  "dlg_pw_mismatch": "The two passphrases do not match! Please try again."
+  "dlg_pw_mismatch": "The two passphrases do not match! Please try again.",
+  "btn_log_classic_on": "Classic: ON",
+  "btn_log_classic_off": "Classic: OFF"
+
 }
 

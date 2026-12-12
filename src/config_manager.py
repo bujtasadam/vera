@@ -91,3 +91,13 @@ class ConfigManager:
             proj["project-loc"] = new_loc
             self.save()
 
+    def get_log_classic(self) -> bool:
+        val = self.data.get("log_classic")
+        return True if val is None else bool(val)
+
+    def set_log_classic(self, classic: bool) -> None:
+        self.data["log_classic"] = classic
+        if self.exists():
+            self.save()
+
+

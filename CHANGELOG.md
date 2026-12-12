@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.17.0] - 2026-12-12
+
+- **Themed Operation Log with Classic Toggle (`src/ui/log_panel.py`, `themes/*.tcl`, `src/config_manager.py`):** Added a `Classic: ON/OFF` toggle button in the top-left header of the operation log panel so users can switch between the traditional dark terminal view and full active-theme colors, persisting the preference in `config-*.json`.
+
 ## [v1.16.0] - 2026-12-12
 
 - **Themed Custom `ttk` Dialogs (`src/ui/dialogs.py`):** Replaced native unstyled `simpledialog` and `messagebox` popups with custom centered `ttk` modal windows that inherit the active `.tcl` theme (`vera_light` / `vera_dark`).

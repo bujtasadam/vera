@@ -70,6 +70,8 @@ class ThemeLoader:
         defaults = {
             "log_bg": "#18181c",
             "log_fg": "#e6edf3",
+            "log_themed_bg": "#ffffff",
+            "log_themed_fg": "#1f2328",
             "notes_bg": "#ffffff",
             "notes_fg": "#1f2328",
             "notes_insert": "#1f2328",

@@ -45,7 +45,14 @@ class VeraApp:
         self.info_panel = ProjectInfoPanel(self.root)
         self.info_panel.pack(fill=tk.X, padx=12, pady=4)
 
-        self.log_panel = LogPanel(self.root, on_push=self._on_push, on_pull=self._on_pull)
+        self.log_panel = LogPanel(
+            self.root,
+            on_push=self._on_push,
+            on_pull=self._on_pull,
+            on_toggle_classic=self.cfg.set_log_classic,
+            initial_classic=self.cfg.get_log_classic(),
+        )
+
         self.log_panel.pack(fill=tk.BOTH, expand=True)
 
         self.notes_panel = ReleaseNotesPanel(self.root)
@@ -95,6 +102,7 @@ class VeraApp:
             return
 
         self.themes.apply(self.cfg.get_theme())
+        self.log_panel.set_classic(self.cfg.get_log_classic())
         self._apply_theme_and_texts()
 
         projects = self.cfg.get_projects()

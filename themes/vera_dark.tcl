@@ -26,6 +26,8 @@ ttk::style theme create vera_dark -parent clam -settings {
 
 set ::vera_text_colors(log_bg) "#010409"
 set ::vera_text_colors(log_fg) "#e6edf3"
+set ::vera_text_colors(log_themed_bg) "#161b22"
+set ::vera_text_colors(log_themed_fg) "#e6edf3"
 set ::vera_text_colors(notes_bg) "#161b22"
 set ::vera_text_colors(notes_fg) "#e6edf3"
 set ::vera_text_colors(notes_insert) "#e6edf3"

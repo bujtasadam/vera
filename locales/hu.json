@@ -97,6 +97,8 @@
   "dlg_gh_tok_confirm": "Erősítsd meg a Personal Access Tokent (írd be újra):",
   "dlg_tok_mismatch": "A két megadott token nem egyezik! Próbáld újra.",
   "dlg_gpg_new_confirm": "Erősítsd meg a GPG mesterjelszót (írd be újra):",
-  "dlg_pw_mismatch": "A két megadott jelszó nem egyezik! Próbáld újra."
+  "dlg_pw_mismatch": "A két megadott jelszó nem egyezik! Próbáld újra.",
+  "btn_log_classic_on": "Classic: ON",
+  "btn_log_classic_off": "Classic: OFF"
 }
 
