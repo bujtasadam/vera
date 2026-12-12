@@ -1,11 +1,10 @@
 import json
 from pathlib import Path
 
-
 class ConfigManager:
     def __init__(self, config_path: Path | None):
         self.config_path = config_path
-        self.data = {"language": None, "projects": []}
+        self.data = {"language": None, "theme": "vera_light", "projects": []}
 
     def exists(self) -> bool:
         return self.config_path is not None and self.config_path.exists()
@@ -15,7 +14,7 @@ class ConfigManager:
 
     def create_empty(self, target_path: Path) -> None:
         self.config_path = target_path
-        self.data = {"language": None, "projects": []}
+        self.data = {"language": None, "theme": "vera_light", "projects": []}
         self.save()
 
     def load(self) -> dict:
@@ -23,8 +22,9 @@ class ConfigManager:
             return self.data
         raw = json.loads(self.config_path.read_text(encoding="utf-8"))
         if not isinstance(raw, dict) or not isinstance(raw.get("projects"), list):
-            raw = {"language": None, "projects": []}
+            raw = {"language": None, "theme": "vera_light", "projects": []}
         raw.setdefault("language", None)
+        raw.setdefault("theme", "vera_light")
         self.data = raw
         return self.data
 
@@ -41,6 +41,14 @@ class ConfigManager:
 
     def set_language(self, lang: str) -> None:
         self.data["language"] = lang
+        if self.exists():
+            self.save()
+
+    def get_theme(self) -> str:
+        return self.data.get("theme") or "vera_light"
+
+    def set_theme(self, theme: str) -> None:
+        self.data["theme"] = theme
         if self.exists():
             self.save()
 

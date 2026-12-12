@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.14.1] - 2026-12-12
+
+- **Persistent Theme Selection (`src/config_manager.py`, `src/ui/app_window.py`):** Saved the active UI theme (`vera_light` or `vera_dark`) in `config-*.json` so the chosen appearance persists across sessions.
+
 ## [v1.14.0] - 2026-12-12
 
 - **Modular UI Panels (`src/ui/`):** Split the monolithic `app_window.py` into dedicated, single-responsibility `ttk` components (`top_bar.py`, `project_info_panel.py`, `log_panel.py`, `release_notes_panel.py`) coordinated by a lightweight `VeraApp` shell.

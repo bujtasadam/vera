@@ -21,7 +21,7 @@ class VeraApp:
         self.i18n = i18n
         self.root.geometry("760x700")
 
-        self.themes = ThemeLoader(root)
+        self.themes = ThemeLoader(root, default_theme=cfg.get_theme())
         self.auth = AuthPrompts(i18n, self.log)
         self.wizard = ProjectWizard(app_dir, cfg, i18n, self.auth, self.log)
         self.workflow = ReleaseWorkflow(app_dir, cfg, i18n, self.log)
@@ -65,7 +65,8 @@ class VeraApp:
         self._on_select()
 
     def _toggle_theme(self) -> None:
-        self.themes.toggle()
+        new_theme = self.themes.toggle()
+        self.cfg.set_theme(new_theme)
         self._apply_theme_and_texts()
 
     def _toggle_lang(self) -> None:
@@ -87,6 +88,9 @@ class VeraApp:
         except Exception as e:
             Dialogs.error(t("dlg_bad_cfg_title"), t("dlg_bad_cfg_msg", err=e))
             return
+
+        self.themes.apply(self.cfg.get_theme())
+        self._apply_theme_and_texts()
 
         projects = self.cfg.get_projects()
         if not projects:
