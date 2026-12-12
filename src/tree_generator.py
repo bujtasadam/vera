@@ -1,23 +1,25 @@
+import fnmatch
 from pathlib import Path
 
-
 class TreeGenerator:
-    IGNORED_NAMES = {".git", "__pycache__", ".DS_Store"}
-    IGNORED_PATTERNS = ("config*.json", "*.credentials.gpg", "*.pyc", ".env*")
+    @staticmethod
+    def _is_ignored(path: Path, patterns: tuple[str, ...]) -> bool:
+        return any(fnmatch.fnmatch(path.name, pat) or path.match(pat) for pat in patterns)
 
     @classmethod
-    def _is_ignored(cls, path: Path) -> bool:
-        if path.name in cls.IGNORED_NAMES:
-            return True
-        return any(path.match(pat) for pat in cls.IGNORED_PATTERNS)
+    def build_tree(cls, root_dir: Path, repo_name: str, vcs: str | None = None) -> str:
+        from .snapshotter import Snapshotter
 
-    @classmethod
-    def build_tree(cls, root_dir: Path, repo_name: str) -> str:
+        ignore_patterns = Snapshotter.get_ignore_patterns(
+            project_dir=root_dir,
+            vcs=vcs,
+            include_vcs_metadata=True,
+        )
         lines = [f"{repo_name}/"]
 
         def _walk(current: Path, prefix: str) -> None:
             entries = sorted(
-                [p for p in current.iterdir() if not cls._is_ignored(p)],
+                [p for p in current.iterdir() if not cls._is_ignored(p, ignore_patterns)],
                 key=lambda p: (not (p.is_dir() and not p.is_symlink()), p.name.lower()),
             )
             for idx, entry in enumerate(entries):

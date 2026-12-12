@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.19.0] - 2026-12-13
+
+- **Data-Driven Snapshotter & Tree Exclusions (`snapshotter/`, `src/snapshotter.py`, `src/tree_generator.py`, `src/release_workflow.py`):** Moved hardcoded `.git`, secret, and internal config exclusion rules into declarative `snapshotter-default.json` and `snapshotter-<vcs>.json` specifications with optional per-project `.veraignore` support.
+
 ## [v1.18.0] - 2026-12-13
 
 - **Dynamic Convention-Based Driver Loading (`src/chpc_sync.py`, `src/code_hosting_platform_code/`, `src/version_control_system_code/`):** Replaced hardcoded driver imports and registries with runtime `importlib` discovery using standardized `PlatformDriver` and `VcsDriver` class conventions, with full `i18n` error localization.

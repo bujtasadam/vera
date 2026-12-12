@@ -1,0 +1,26 @@
+{
+  "global_ignore_patterns": [
+    "__pycache__",
+    "*.pyc",
+    ".DS_Store",
+    ".env",
+    ".env.*",
+    "*.pem",
+    "*.key",
+    "*.p12",
+    "*.pfx",
+    ".veraignore"
+  ],
+  "vera_internal_patterns": [
+    "config.json",
+    "config-*.json",
+    "*.credentials.gpg"
+  ],
+  "preserve_filename_prefixes": [
+    "config-"
+  ],
+  "preserve_filename_suffixes": [
+    ".json"
+  ]
+}
+

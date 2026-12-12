@@ -44,7 +44,7 @@ class ReleaseWorkflow:
         )
 
         if ver:
-            work_dir = Snapshotter.create_version_snapshot(src_dir, ver, self.i18n, self.log)
+            work_dir = Snapshotter.create_version_snapshot(src_dir, ver, self.i18n, self.log, vcs=vcs)
         else:
             work_dir = src_dir
             self.log(self.i18n.t("log_no_ver"))
@@ -63,12 +63,18 @@ class ReleaseWorkflow:
 
         self.cfg.update_project_location(repo, str(work_dir))
 
+        stage_ignores = Snapshotter.get_ignore_patterns(
+            project_dir=work_dir,
+            vcs=vcs,
+            include_vcs_metadata=False,
+        )
+
         with tempfile.TemporaryDirectory(prefix=f"vera_stage_{repo}_") as tmp_root:
             stage_dir = Path(tmp_root) / repo
             shutil.copytree(
                 work_dir,
                 stage_dir,
-                ignore=shutil.ignore_patterns(*Snapshotter.SENSITIVE_PATTERNS),
+                ignore=shutil.ignore_patterns(*stage_ignores),
             )
 
             Snapshotter.inject_placeholders(stage_dir, username, repo, self.i18n, self.log)

@@ -20,6 +20,9 @@ vera/
 ├── locales/
 │   ├── en.json
 │   └── hu.json
+├── snapshotter/
+│   ├── snapshotter-default.json
+│   └── snapshotter-git.json
 ├── src/
 │   ├── code_hosting_platform_code/
 │   │   ├── __init__.py
