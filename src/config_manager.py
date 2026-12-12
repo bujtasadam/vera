@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 
+
 class ConfigManager:
     def __init__(self, config_path: Path | None):
         self.config_path = config_path
@@ -58,6 +59,7 @@ class ConfigManager:
         loc: str,
         cred_path: str,
         code_hosting_platform: str = "github",
+        version_control_system: str = "git",
         private: bool = False,
     ) -> dict:
         existing = self.get_project(name) or {}
@@ -67,6 +69,7 @@ class ConfigManager:
             "project-loc": loc,
             "project-c": cred_path,
             "code_hosting_platform": code_hosting_platform,
+            "version_control_system": version_control_system,
             "private": private,
         }
         self.data["projects"] = [p for p in self.get_projects() if p.get("projec-name") != name]

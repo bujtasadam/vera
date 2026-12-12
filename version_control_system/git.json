@@ -1,0 +1,32 @@
+{
+  "vcs": "git",
+  "binary": "git",
+  "metadata_dir": ".git",
+  "default_branch": "main",
+  "remote_name": "origin",
+  "askpass_env_var": "GIT_ASKPASS",
+  "terminal_prompt_env_var": "GIT_TERMINAL_PROMPT",
+  "commands": {
+    "init": ["init", "-b", "{branch}"],
+    "config_user": ["config", "user.name", "{user}"],
+    "config_email": ["config", "user.email", "{email}"],
+    "remote_add": ["remote", "add", "{remote}", "{url}"],
+    "remote_set_url": ["remote", "set-url", "{remote}", "{url}"],
+    "stage_all": ["add", "."],
+    "status_porcelain": ["status", "--porcelain"],
+    "commit": ["commit", "-m", "{message}"],
+    "commit_allow_empty": ["commit", "--allow-empty", "-m", "{message}"],
+    "fetch": ["fetch", "{remote}", "{branch}", "--tags"],
+    "verify_remote_ref": ["rev-parse", "--verify", "{remote}/{branch}"],
+    "merge_base": ["merge-base", "HEAD", "{remote}/{branch}"],
+    "reset_soft": ["reset", "--soft", "{remote}/{branch}"],
+    "rev_list_behind": ["rev-list", "--count", "HEAD..{remote}/{branch}"],
+    "push": ["push", "-u", "--force-with-lease", "{remote}", "{branch}"],
+    "rev_parse_head": ["rev-parse", "HEAD"],
+    "rev_parse_tag": ["rev-parse", "{tag}^{{commit}}"],
+    "tag_create": ["tag", "{tag}"],
+    "tag_push": ["push", "{remote}", "{tag}"],
+    "pull_rebase": ["pull", "--rebase", "{remote}", "{branch}"]
+  }
+}
+

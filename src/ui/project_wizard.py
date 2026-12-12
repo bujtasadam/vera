@@ -31,6 +31,13 @@ class ProjectWizard:
                 return found
         return ["github"]
 
+    def _detect_vcs(self) -> list[str]:
+        if ChpcSync.VCS_DIR.exists():
+            found = sorted(p.stem.lower() for p in ChpcSync.VCS_DIR.glob("*.json"))
+            if found:
+                return found
+        return ["git"]
+
     def ensure_initial_config(self) -> bool:
         t = self.i18n.t
         if self.cfg.exists():
@@ -90,6 +97,20 @@ class ProjectWizard:
         else:
             platform = platforms[0]
 
+        vcs_list = self._detect_vcs()
+        if len(vcs_list) > 1:
+            chosen_vcs = Dialogs.ask_text(
+                t("dlg_vcs_title"),
+                t("dlg_vcs_msg", options=", ".join(vcs_list)),
+            )
+            if not chosen_vcs:
+                return None
+            vcs = chosen_vcs.strip().lower()
+            if vcs not in vcs_list:
+                vcs = vcs_list[0]
+        else:
+            vcs = vcs_list[0]
+
         is_private = Dialogs.ask_yes_no(t("dlg_private_title"), t("dlg_private_msg", name=pname))
 
         if self.cfg.config_path and "-default-" in self.cfg.config_path.name:
@@ -102,6 +123,7 @@ class ProjectWizard:
             str(ploc),
             str(pcred),
             code_hosting_platform=platform,
+            version_control_system=vcs,
             private=is_private,
         )
         self.log(t("log_proj_saved", name=pname))

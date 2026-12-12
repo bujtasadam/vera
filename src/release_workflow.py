@@ -22,6 +22,7 @@ class ReleaseWorkflow:
         repo = proj["projec-name"]
         src_dir = Path(proj["project-loc"])
         vendor = proj.get("code_hosting_platform", "github")
+        vcs = proj.get("version_control_system", "git")
         is_private = bool(proj.get("private", False))
 
         ver, changelog = ReadmeParser.parse(src_dir / "README.md")
@@ -31,7 +32,6 @@ class ReleaseWorkflow:
             work_dir = src_dir
             self.log(self.i18n.t("log_no_ver"))
 
-        # Config átvitele és átnevezése az új verziómappába (work_dir)
         if self.cfg.config_path:
             if work_dir.resolve() != self.cfg.config_path.parent.resolve():
                 for old_cfg in work_dir.glob("config-*.json"):
@@ -74,6 +74,7 @@ class ReleaseWorkflow:
                 self.i18n,
                 self.log,
                 vendor=vendor,
+                vcs=vcs,
             )
 
             stage_git = stage_dir / ".git"
@@ -89,5 +90,6 @@ class ReleaseWorkflow:
         repo = proj["projec-name"]
         work_dir = Path(proj["project-loc"])
         vendor = proj.get("code_hosting_platform", "github")
-        ChpcSync.pull(work_dir, gh_user, gh_token, repo, self.i18n, self.log, vendor=vendor)
+        vcs = proj.get("version_control_system", "git")
+        ChpcSync.pull(work_dir, gh_user, gh_token, repo, self.i18n, self.log, vendor=vendor, vcs=vcs)
 

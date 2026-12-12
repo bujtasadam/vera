@@ -1,6 +1,6 @@
 # VERA — Versioned Encrypted Release Automator
 
-<!-- CURRENT_VERSION: v1.11.0 -->
+<!-- CURRENT_VERSION: v1.12.0 -->
 
 **VERA** (*Versioned Encrypted Release Automator*) is a lightweight, zero-dependency Python tool for Linux that automates GitHub repository creation, local immutable version snapshotting, placeholder injection, and changelog-driven releases using GPG-encrypted credentials.
 
@@ -25,6 +25,8 @@ vera/
 │   │   ├── auth_prompts.py
 │   │   ├── dialogs.py
 │   │   └── project_wizard.py
+│   ├── version_control_system_code/
+│   │   └── git_driver.py
 │   ├── __init__.py
 │   ├── chpc_sync.py
 │   ├── config_locator.py
@@ -37,6 +39,9 @@ vera/
 │   ├── release_workflow.py
 │   ├── snapshotter.py
 │   └── tree_generator.py
+├── version_control_system/
+│   ├── __init__.py
+│   └── git.json
 ├── LICENSE
 ├── main.py
 ├── placeholders.json
@@ -58,6 +63,11 @@ vera/
 - **Windows:** [Git for Windows](https://git-scm.com) (includes both `git.exe` and `gpg.exe` — ensure `usr\bin` is in your system `PATH`, or install [Gpg4win](https://gpg4win.org))
 
 ## Version History
+
+### v1.12.0
+
+- **Modular Version Control System (`version_control_system/`, `src/version_control_system_code/`):** Decoupled Git CLI operations from `ChpcSync` into a standalone `GitVcsDriver` backed by a declarative JSON command specification (`version_control_system/git.json`).
+- **Per-Project VCS Selection (`src/ui/project_wizard.py`, `src/config_manager.py`, `src/release_workflow.py`):** Added `version_control_system` detection and persistence in `config-*.json`, allowing future VCS engines to plug into the release workflow without modifying core logic.
 
 ### v1.11.0
 

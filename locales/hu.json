@@ -79,7 +79,8 @@
   "gh_tag_exists": "A '{tag}' verzió címke már létezik egy másik commiton a távoli repóban.",
   "gpg_enc_err": "GPG titkosítási hiba: {err}",
   "gpg_cred_missing": "Hiányzó hitelesítő fájl: {path}",
-  "gpg_dec_err": "Hibás jelszó vagy sérült GPG fájl."
-
+  "gpg_dec_err": "Hibás jelszó vagy sérült GPG fájl.",
+  "dlg_vcs_title": "Verziókezelő rendszer",
+  "dlg_vcs_msg": "Add meg a verziókezelő rendszert ({options}):"
 }
 

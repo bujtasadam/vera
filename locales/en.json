@@ -79,6 +79,8 @@
   "gh_tag_exists": "Tag '{tag}' already exists on a different commit in the remote repository.",
   "gpg_enc_err": "GPG encryption error: {err}",
   "gpg_cred_missing": "Missing credentials file: {path}",
-  "gpg_dec_err": "Invalid passphrase or corrupted GPG file."
+  "gpg_dec_err": "Invalid passphrase or corrupted GPG file.",
+  "dlg_vcs_title": "Version Control System",
+  "dlg_vcs_msg": "Enter the version control system ({options}):"
 }
 
