@@ -31,7 +31,12 @@ vera/
 │   │   ├── app_window.py
 │   │   ├── auth_prompts.py
 │   │   ├── dialogs.py
-│   │   └── project_wizard.py
+│   │   ├── log_panel.py
+│   │   ├── project_info_panel.py
+│   │   ├── project_wizard.py
+│   │   ├── release_notes_panel.py
+│   │   ├── theme_loader.py
+│   │   └── top_bar.py
 │   ├── version_control_system_code/
 │   │   └── git_driver.py
 │   ├── __init__.py
@@ -46,6 +51,9 @@ vera/
 │   ├── release_workflow.py
 │   ├── snapshotter.py
 │   └── tree_generator.py
+├── themes/
+│   ├── vera_dark.tcl
+│   └── vera_light.tcl
 ├── version_control_system/
 │   ├── __init__.py
 │   └── git.json

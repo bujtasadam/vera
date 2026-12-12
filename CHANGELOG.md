@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.14.0] - 2026-12-12
+
+- **Modular UI Panels (`src/ui/`):** Split the monolithic `app_window.py` into dedicated, single-responsibility `ttk` components (`top_bar.py`, `project_info_panel.py`, `log_panel.py`, `release_notes_panel.py`) coordinated by a lightweight `VeraApp` shell.
+- **Native Tcl/ttk Theme Engine (`themes/`, `src/ui/theme_loader.py`):** Externalized all UI styling into standalone Tcl theme files (`vera_light.tcl` and `vera_dark.tcl`) with live light/dark theme switching in the top bar.
+
 ## [v1.13.0] - 2026-12-12
 
 - **Automated Changelog Migration & Generation (`doc_clean/`, `src/doc_clean_code/`):** Added rule-driven `ReadmeProcessor` and `ChangelogProcessor` engines to automatically extract legacy version histories from `README.md` and merge them into a semantically sorted `CHANGELOG.md`.
