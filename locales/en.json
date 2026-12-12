@@ -93,6 +93,10 @@
   "log_cl_merged": "[+] Merging {count} version(s) from README.md into CHANGELOG.md...",
   "btn_themes": "Themes ▾",
   "theme_none_found": "(No .tcl themes found — system default)",
-  "theme_recheck": "↻ Re-validate themes"
+  "theme_recheck": "↻ Re-validate themes",
+  "dlg_gh_tok_confirm": "Confirm Personal Access Token (enter again):",
+  "dlg_tok_mismatch": "The two tokens do not match! Please try again.",
+  "dlg_gpg_new_confirm": "Confirm GPG master passphrase (enter again):",
+  "dlg_pw_mismatch": "The two passphrases do not match! Please try again."
 }
 

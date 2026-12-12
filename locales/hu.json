@@ -93,6 +93,10 @@
   "log_cl_merged": "[+] {count} verzió összefésülése a README.md-ből a CHANGELOG.md-be...",
   "btn_themes": "Témák ▾",
   "theme_none_found": "(Nincs elérhető .tcl téma — alapértelmezett)",
-  "theme_recheck": "↻ Témák újraellenőrzése"
+  "theme_recheck": "↻ Témák újraellenőrzése",
+  "dlg_gh_tok_confirm": "Erősítsd meg a Personal Access Tokent (írd be újra):",
+  "dlg_tok_mismatch": "A két megadott token nem egyezik! Próbáld újra.",
+  "dlg_gpg_new_confirm": "Erősítsd meg a GPG mesterjelszót (írd be újra):",
+  "dlg_pw_mismatch": "A két megadott jelszó nem egyezik! Próbáld újra."
 }
 

@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.16.0] - 2026-12-12
+
+- **Themed Custom `ttk` Dialogs (`src/ui/dialogs.py`):** Replaced native unstyled `simpledialog` and `messagebox` popups with custom centered `ttk` modal windows that inherit the active `.tcl` theme (`vera_light` / `vera_dark`).
+- **Double-Entry Confirmation for New Credentials (`src/ui/auth_prompts.py`):** Added confirmation prompts when setting up a new Personal Access Token and GPG master passphrase to prevent typos during initial credential encryption.
+
 ## [v1.15.1] - 2026-12-12
 
 - **Adaptive Theme Button & Styled Dropdown Menu (`src/ui/top_bar.py`, `src/ui/theme_loader.py`):** Kept the one-click light/dark toggle button when only the two default themes are present, switching automatically to the validation dropdown menu when custom or invalid themes are detected, and styled the dropdown menu to match the active theme palette.
