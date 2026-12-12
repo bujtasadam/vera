@@ -7,8 +7,7 @@ import urllib.request
 from ..error_viewer import ErrorViewer
 from ..i18n import I18n
 
-
-class GitHubPlatformDriver:
+class PlatformDriver:
     SPEC_PATH = Path(__file__).resolve().parents[2] / "code_hosting_platform" / "github.json"
 
     @classmethod

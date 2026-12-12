@@ -22,6 +22,7 @@ vera/
 │   └── hu.json
 ├── src/
 │   ├── code_hosting_platform_code/
+│   │   ├── __init__.py
 │   │   └── github_sync.py
 │   ├── doc_clean_code/
 │   │   ├── changelog_processor.py
@@ -39,6 +40,7 @@ vera/
 │   │   ├── theme_validator.py
 │   │   └── top_bar.py
 │   ├── version_control_system_code/
+│   │   ├── __init__.py
 │   │   └── git_driver.py
 │   ├── __init__.py
 │   ├── chpc_sync.py

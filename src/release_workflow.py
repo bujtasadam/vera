@@ -20,15 +20,15 @@ class ReleaseWorkflow:
     def execute_push(
         self,
         proj: dict,
-        gh_user: str,
-        gh_token: str,
+        username: str,
+        token: str,
         new_version: str | None = None,
         new_notes: str | None = None,
     ) -> str:
-        repo = proj["projec-name"]
+        repo = proj.get("project-name") or proj["projec-name"]
         src_dir = Path(proj["project-loc"])
-        vendor = proj.get("code_hosting_platform", "github")
-        vcs = proj.get("version_control_system", "git")
+        vendor = proj.get("code_hosting_platform")
+        vcs = proj.get("version_control_system")
         is_private = bool(proj.get("private", False))
 
         plan = ChangelogProcessor.preview_plan(src_dir)
@@ -71,10 +71,10 @@ class ReleaseWorkflow:
                 ignore=shutil.ignore_patterns(*Snapshotter.SENSITIVE_PATTERNS),
             )
 
-            Snapshotter.inject_placeholders(stage_dir, gh_user, repo, self.i18n, self.log)
+            Snapshotter.inject_placeholders(stage_dir, username, repo, self.i18n, self.log)
             ChpcSync.ensure_repo(
-                gh_user,
-                gh_token,
+                username,
+                token,
                 repo,
                 self.i18n,
                 self.log,
@@ -83,8 +83,8 @@ class ReleaseWorkflow:
             )
             ChpcSync.push(
                 stage_dir,
-                gh_user,
-                gh_token,
+                username,
+                token,
                 repo,
                 changelog,
                 ver,
@@ -93,20 +93,14 @@ class ReleaseWorkflow:
                 vendor=vendor,
                 vcs=vcs,
             )
-
-            stage_git = stage_dir / ".git"
-            work_git = work_dir / ".git"
-            if stage_git.exists():
-                if work_git.exists():
-                    shutil.rmtree(work_git)
-                shutil.copytree(stage_git, work_git)
+            ChpcSync.sync_metadata(stage_dir, work_dir, self.i18n, vcs=vcs)
 
         return ver or "latest"
 
-    def execute_pull(self, proj: dict, gh_user: str, gh_token: str) -> None:
-        repo = proj["projec-name"]
+    def execute_pull(self, proj: dict, username: str, token: str) -> None:
+        repo = proj.get("project-name") or proj["projec-name"]
         work_dir = Path(proj["project-loc"])
-        vendor = proj.get("code_hosting_platform", "github")
-        vcs = proj.get("version_control_system", "git")
-        ChpcSync.pull(work_dir, gh_user, gh_token, repo, self.i18n, self.log, vendor=vendor, vcs=vcs)
+        vendor = proj.get("code_hosting_platform")
+        vcs = proj.get("version_control_system")
+        ChpcSync.pull(work_dir, username, token, repo, self.i18n, self.log, vendor=vendor, vcs=vcs)
 

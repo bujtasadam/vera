@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.18.0] - 2026-12-13
+
+- **Dynamic Convention-Based Driver Loading (`src/chpc_sync.py`, `src/code_hosting_platform_code/`, `src/version_control_system_code/`):** Replaced hardcoded driver imports and registries with runtime `importlib` discovery using standardized `PlatformDriver` and `VcsDriver` class conventions, with full `i18n` error localization.
+- **VCS-Agnostic Release Workflow (`src/release_workflow.py`, `src/version_control_system_code/git_driver.py`):** Removed hardcoded `.git` directory handling and vendor defaults from `ReleaseWorkflow`, delegating metadata synchronization dynamically to the active VCS driver via `sync_metadata`.
+
 ## [v1.17.0] - 2026-12-12
 
 - **Themed Operation Log with Classic Toggle (`src/ui/log_panel.py`, `themes/*.tcl`, `src/config_manager.py`):** Added a `Classic: ON/OFF` toggle button in the top-left header of the operation log panel so users can switch between the traditional dark terminal view and full active-theme colors, persisting the preference in `config-*.json`.

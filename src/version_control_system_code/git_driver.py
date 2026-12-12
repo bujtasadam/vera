@@ -10,8 +10,7 @@ from typing import Callable
 
 from ..i18n import I18n
 
-
-class GitVcsDriver:
+class VcsDriver:
     SPEC_PATH = Path(__file__).resolve().parents[2] / "version_control_system" / "git.json"
     ASKPASS_DIR = Path(__file__).resolve().parents[2] / "code_hosting_platform" / "askpass"
 
@@ -54,6 +53,19 @@ class GitVcsDriver:
         finally:
             if askpass_path.exists():
                 askpass_path.unlink()
+
+    @classmethod
+    def sync_metadata(cls, src_dir: Path, dst_dir: Path) -> None:
+        spec = cls.load_spec()
+        meta_name = spec.get("metadata_dir")
+        if not meta_name:
+            return
+        src_meta = src_dir / meta_name
+        dst_meta = dst_dir / meta_name
+        if src_meta.exists():
+            if dst_meta.exists():
+                shutil.rmtree(dst_meta)
+            shutil.copytree(src_meta, dst_meta)
 
     @classmethod
     def push(
