@@ -20,6 +20,9 @@ vera/
 │   ├── changelog.json
 │   └── readme.json
 ├── locales/
+│   ├── ai/
+│   │   ├── ai-common.json
+│   │   └── ai-style.json
 │   ├── en/
 │   │   ├── en-cli.json
 │   │   ├── en-common.json
@@ -44,6 +47,7 @@ vera/
 │   │   └── readme_processor.py
 │   ├── locales_code/
 │   │   ├── drivers/
+│   │   │   ├── ai.py
 │   │   │   └── hu.py
 │   │   ├── __init__.py
 │   │   ├── engine.py

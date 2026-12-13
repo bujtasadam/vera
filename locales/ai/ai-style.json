@@ -1,0 +1,24 @@
+{
+  "use_driver": true,
+  "styles": {
+    "default": {
+      "overrides": {},
+      "rules": {
+        "ai_mode": "compact"
+      }
+    },
+    "compact": {
+      "overrides": {},
+      "rules": {
+        "ai_mode": "compact"
+      }
+    },
+    "kv": {
+      "overrides": {},
+      "rules": {
+        "ai_mode": "kv"
+      }
+    }
+  }
+}
+

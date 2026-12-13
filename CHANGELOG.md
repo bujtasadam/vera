@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.21.0] - 2026-12-13
+
+- **Token-Efficient AI Locale Profile & Post-Processing Driver (`locales/ai/`, `src/locales_code/drivers/ai.py`, `src/locales_code/formatter.py`):** Added a minimal `ai` locale inheriting English fallback keys without duplicating dictionaries, supporting selectable `compact` (decorations, emojis, and English stopwords stripped) and `kv` (`<key> k=v`) output modes via style rule forwarding to optional language drivers.
+
 ## [v1.20.0] - 2026-12-13
 
 - **Layered Localization Engine, Environment Detection & Optional Language Drivers (`locales/`, `config_schema/default.json`, `src/locales_code/`, `src/config_manager.py`, `main.py`):** Split flat locale dictionaries into layered `global`, `common`, channel (`ui`/`cli`), `dialect`, and `style` files with automatic OS locale detection, schema-driven config defaults, and an optional `importlib`-loaded Hungarian `a`/`az` article post-processing driver (`src/locales_code/drivers/hu.py`).
