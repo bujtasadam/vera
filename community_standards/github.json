@@ -1,0 +1,35 @@
+{
+  "target_subdir": "",
+  "templates_dir": "templates",
+  "files": [
+    {
+      "template": "CODE_OF_CONDUCT.md",
+      "target": "CODE_OF_CONDUCT.md"
+    },
+    {
+      "template": "CONTRIBUTING.md",
+      "target": "CONTRIBUTING.md"
+    },
+    {
+      "template": "SECURITY.md",
+      "target": "SECURITY.md"
+    },
+    {
+      "template": "ACCESSIBILITY.md",
+      "target": "ACCESSIBILITY.md"
+    },
+    {
+      "template": "PULL_REQUEST_TEMPLATE.md",
+      "target": "PULL_REQUEST_TEMPLATE.md"
+    },
+    {
+      "template": "ISSUE_TEMPLATE/bug_report.md",
+      "target": "ISSUE_TEMPLATE/bug_report.md"
+    },
+    {
+      "template": "ISSUE_TEMPLATE/feature_request.md",
+      "target": "ISSUE_TEMPLATE/feature_request.md"
+    }
+  ]
+}
+

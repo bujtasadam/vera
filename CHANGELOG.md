@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.22.0] - 2026-12-13
+
+- **Automated Community Standards Injection (`community_standards/`, `src/community_standards.py`, `src/release_workflow.py`, `placeholders.json`):** Added platform-driven community standard templates (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ACCESSIBILITY.md`, `PULL_REQUEST_TEMPLATE.md`, and `ISSUE_TEMPLATE/`) copied into staging when missing, defaulting to the repository root with configurable per-project `community_standards_dir` overrides and automatic placeholder replacement.
+
 ## [v1.21.0] - 2026-12-13
 
 - **Token-Efficient AI Locale Profile & Post-Processing Driver (`locales/ai/`, `src/locales_code/drivers/ai.py`, `src/locales_code/formatter.py`):** Added a minimal `ai` locale inheriting English fallback keys without duplicating dictionaries, supporting selectable `compact` (decorations, emojis, and English stopwords stripped) and `kv` (`<key> k=v`) output modes via style rule forwarding to optional language drivers.

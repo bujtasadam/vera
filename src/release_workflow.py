@@ -4,6 +4,7 @@ import tempfile
 from typing import Callable
 
 from .chpc_sync import ChpcSync
+from .community_standards import CommunityStandards
 from .config_locator import ConfigLocator
 from .config_manager import ConfigManager
 from .doc_clean_code.changelog_processor import ChangelogProcessor
@@ -77,7 +78,15 @@ class ReleaseWorkflow:
                 ignore=shutil.ignore_patterns(*stage_ignores),
             )
 
+            CommunityStandards.apply_missing(
+                stage_dir,
+                vendor=vendor,
+                target_subdir=proj.get("community_standards_dir"),
+                i18n=self.i18n,
+                log=self.log,
+            )
             Snapshotter.inject_placeholders(stage_dir, username, repo, self.i18n, self.log)
+
             ChpcSync.ensure_repo(
                 username,
                 token,

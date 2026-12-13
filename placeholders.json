@@ -24,6 +24,20 @@
         "<PROJECT_STRUCTURE>": "project_tree",
         "<PROJECT_STRUCtTURE>": "project_tree"
       }
+    },
+    {
+      "file_patterns": [
+        "CODE_OF_CONDUCT.md",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "ACCESSIBILITY.md",
+        "PULL_REQUEST_TEMPLATE.md",
+        "ISSUE_TEMPLATE/*.md"
+      ],
+      "mappings": {
+        "<USER>": "github_user",
+        "<REPO>": "repo_name"
+      }
     }
   ]
 }

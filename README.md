@@ -13,12 +13,26 @@ vera/
 │   │   └── askpass.sh
 │   ├── __init__.py
 │   └── github.json
+├── community_standards/
+│   ├── templates/
+│   │   ├── ISSUE_TEMPLATE/
+│   │   │   ├── bug_report.md
+│   │   │   └── feature_request.md
+│   │   ├── ACCESSIBILITY.md
+│   │   ├── CODE_OF_CONDUCT.md
+│   │   ├── CONTRIBUTING.md
+│   │   ├── PULL_REQUEST_TEMPLATE.md
+│   │   └── SECURITY.md
+│   └── github.json
 ├── config_schema/
 │   └── default.json
 ├── doc_clean/
 │   ├── __init__.py
 │   ├── changelog.json
 │   └── readme.json
+├── ISSUE_TEMPLATE/
+│   ├── bug_report.md
+│   └── feature_request.md
 ├── locales/
 │   ├── ai/
 │   │   ├── ai-common.json
@@ -71,6 +85,7 @@ vera/
 │   │   └── git_driver.py
 │   ├── __init__.py
 │   ├── chpc_sync.py
+│   ├── community_standards.py
 │   ├── config_locator.py
 │   ├── config_manager.py
 │   ├── crypto_auth.py
@@ -87,11 +102,16 @@ vera/
 ├── version_control_system/
 │   ├── __init__.py
 │   └── git.json
+├── ACCESSIBILITY.md
 ├── CHANGELOG.md
+├── CODE_OF_CONDUCT.md
+├── CONTRIBUTING.md
 ├── LICENSE
 ├── main.py
 ├── placeholders.json
-└── README.md
+├── PULL_REQUEST_TEMPLATE.md
+├── README.md
+└── SECURITY.md
 ```
 
 ## Features

@@ -38,6 +38,7 @@
   "chpc_spec_missing": "Hiányzó specifikációs fájl '{name}.json' itt: {dir}",
   "chpc_no_specs": "Nem található egyetlen specifikációs (.json) fájl sem itt: {dir}",
   "chpc_missing_driver": "Hiányzó driver modul: {module}",
-  "chpc_no_driver_cls": "A '{module}' modul nem tartalmazza a kötelező '{cls}' osztályt."
+  "chpc_no_driver_cls": "A '{module}' modul nem tartalmazza a kötelező '{cls}' osztályt.",
+  "cs_file_added": "[+] Közösségi szabványfájl hozzáadva a staginghez: {path}"
 }
 
