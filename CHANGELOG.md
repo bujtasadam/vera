@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.22.1] - 2026-12-13
+
+- **Community Standards Placeholders & Maintainer Selection (`community_standards/templates/`, `src/release_workflow.py`, `src/ui/dialogs.py`, `src/code_hosting_platform_code/github_sync.py`, `src/chpc_sync.py`, `main.py`):** Removed protective backticks around `<USER>` and `<REPO>` in community standard templates, added contributor lookup with a multi-select checkbox dialog (`a, b and c` formatting) when multiple contributors exist, and added `--contacts` support for headless CLI pushes.
+
 ## [v1.22.0] - 2026-12-13
 
 - **Automated Community Standards Injection (`community_standards/`, `src/community_standards.py`, `src/release_workflow.py`, `placeholders.json`):** Added platform-driven community standard templates (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ACCESSIBILITY.md`, `PULL_REQUEST_TEMPLATE.md`, and `ISSUE_TEMPLATE/`) copied into staging when missing, defaulting to the repository root with configurable per-project `community_standards_dir` overrides and automatic placeholder replacement.

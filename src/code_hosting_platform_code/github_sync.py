@@ -89,3 +89,28 @@ class PlatformDriver:
                     raise RuntimeError(i18n.t("gh_html_err", code=e.code))
                 raise RuntimeError(i18n.t("gh_api_err", code=e.code, body=body))
 
+    @classmethod
+    def list_contributors(cls, username: str, token: str, repo_name: str) -> list[str]:
+        spec = cls.load_spec()
+        ep_template = spec.get("contributors_endpoint")
+        if not ep_template:
+            return [username]
+        api_base = spec["api_base"].rstrip("/")
+        url = f"{api_base}{ep_template.format(user=username, repo=repo_name)}"
+        headers = dict(spec.get("headers", {}))
+        headers["Authorization"] = spec["auth_header_template"].format(token=token)
+        req = urllib.request.Request(url, headers=headers)
+        try:
+            with urllib.request.urlopen(req) as resp:
+                if resp.status != 200:
+                    return [username]
+                items = json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            return [username]
+
+        names = [
+            item["login"]
+            for item in items
+            if isinstance(item, dict) and item.get("login")
+        ]
+        return names or [username]

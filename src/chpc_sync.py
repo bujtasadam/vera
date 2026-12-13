@@ -143,4 +143,18 @@ class ChpcSync:
         vcs_driver = cls._get_vcs(vcs, i18n)
         vcs_driver.sync_metadata(src_dir, dst_dir)
 
+    @classmethod
+    def list_contributors(
+        cls,
+        username: str,
+        token: str,
+        repo_name: str,
+        i18n: I18n,
+        vendor: str | None = None,
+    ) -> list[str]:
+        platform = cls._get_platform(vendor, i18n)
+        fn = getattr(platform, "list_contributors", None)
+        if callable(fn):
+            return fn(username, token, repo_name)
+        return [username]
 

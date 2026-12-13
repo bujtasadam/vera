@@ -62,6 +62,8 @@
   "theme_none_found": "(No .tcl themes found — system default)",
   "theme_recheck": "↻ Re-validate themes",
   "btn_log_classic_on": "Classic: ON",
-  "btn_log_classic_off": "Classic: OFF"
+  "btn_log_classic_off": "Classic: OFF",
+  "dlg_contacts_title": "Select maintainers",
+  "dlg_contacts_msg": "Select the maintainers to list in the documentation:"
 }
 

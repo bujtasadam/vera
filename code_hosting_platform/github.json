@@ -17,6 +17,7 @@
     "description_template": "{repo} - Automated release via VERA"
   },
   "already_exists_status": 422,
-  "already_exists_substring": "already exists"
+  "already_exists_substring": "already exists",
+  "contributors_endpoint": "/repos/{user}/{repo}/contributors"
 }
 

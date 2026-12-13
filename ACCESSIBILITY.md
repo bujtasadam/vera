@@ -1,6 +1,6 @@
 # Accessibility Statement
 
-`<REPO>` aims to remain usable across standard desktop environments, keyboards, and assistive tools.
+vera aims to remain usable across standard desktop environments, keyboards, and assistive tools.
 
 ## Current Approach
 
@@ -10,5 +10,5 @@
 
 ## Feedback
 
-If you encounter an accessibility barrier, please open an issue in `bujtasadam/vera` describing your environment and the obstacle.
+If you encounter an accessibility barrier, please open an issue in bujtasadam/vera describing your environment and the obstacle.
 

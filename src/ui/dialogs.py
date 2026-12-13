@@ -140,3 +140,54 @@ class Dialogs:
         )
         return Path(res) if res else None
 
+    @staticmethod
+    def format_contact_list(names: list[str], conjunction: str = "and") -> str:
+        clean = [n.strip() for n in names if n and n.strip()]
+        if not clean:
+            return ""
+        if len(clean) == 1:
+            return clean[0]
+        if len(clean) == 2:
+            return f"{clean[0]} {conjunction} {clean[1]}"
+        return f"{', '.join(clean[:-1])} {conjunction} {clean[-1]}"
+
+    @classmethod
+    def ask_multi_select(
+        cls,
+        title: str,
+        prompt: str,
+        options: list[str],
+        default_selected: str | None = None,
+    ) -> list[str]:
+        win, box = cls._create_modal(title)
+        selected_vars: list[tuple[str, tk.BooleanVar]] = []
+        confirmed = {"ok": False}
+
+        ttk.Label(box, text=prompt, wraplength=380, justify=tk.LEFT).pack(fill=tk.X, pady=(0, 8))
+
+        list_frame = ttk.Frame(box)
+        list_frame.pack(fill=tk.X, pady=(0, 12))
+        for opt in options:
+            is_def = opt == (default_selected or options[0])
+            var = tk.BooleanVar(value=is_def)
+            ttk.Checkbutton(list_frame, text=opt, variable=var).pack(anchor="w", pady=2)
+            selected_vars.append((opt, var))
+
+        def _submit() -> None:
+            confirmed["ok"] = True
+            win.destroy()
+
+        btn_row = ttk.Frame(box)
+        btn_row.pack(fill=tk.X)
+        ttk.Button(btn_row, text="Cancel", command=win.destroy).pack(side=tk.RIGHT, padx=(6, 0))
+        ttk.Button(btn_row, text="OK", style="Push.TButton", command=_submit).pack(side=tk.RIGHT)
+
+        win.bind("<Return>", lambda _e: _submit())
+        win.bind("<Escape>", lambda _e: win.destroy())
+        cls._center_and_wait(win)
+
+        if not confirmed["ok"]:
+            return [default_selected or options[0]]
+        picked = [name for name, var in selected_vars if var.get()]
+        return picked or [default_selected or options[0]]
+

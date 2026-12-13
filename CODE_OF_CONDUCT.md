@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We are committed to making participation in `<REPO>` a respectful and harassment-free experience for everyone, regardless of experience level, background, or identity.
+We are committed to making participation in vera a respectful and harassment-free experience for everyone, regardless of experience level, background, or identity.
 
 ## Expected Behavior
 
@@ -18,5 +18,5 @@ We are committed to making participation in `<REPO>` a respectful and harassment
 
 ## Reporting
 
-Report concerns by opening an issue or contacting the maintainer (`<USER>`) through the repository page.
+Report concerns by opening an issue or contacting the maintainer (bujtasadam) through the repository page.
 

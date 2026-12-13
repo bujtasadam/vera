@@ -62,6 +62,8 @@
   "theme_none_found": "(Nincs elérhető .tcl téma — alapértelmezett)",
   "theme_recheck": "↻ Témák újraellenőrzése",
   "btn_log_classic_on": "Classic: ON",
-  "btn_log_classic_off": "Classic: OFF"
+  "btn_log_classic_off": "Classic: OFF",
+  "dlg_contacts_title": "Kapcsolattartók kiválasztása",
+  "dlg_contacts_msg": "Jelöld ki a dokumentációban szereplő kapcsolattartókat:"
 }
 

@@ -23,6 +23,7 @@ def run_headless(
     action: str,
     new_version: str | None = None,
     new_notes: str | None = None,
+    contacts: list[str] | None = None,
 ) -> int:
     if not cfg.exists():
         print(f"[ERROR] No config-*.json found in: {APP_DIR}", file=sys.stderr)
@@ -50,6 +51,8 @@ def run_headless(
                 token,
                 new_version=new_version,
                 new_notes=new_notes,
+                contacts=contacts,
+                headless=True,
             )
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
@@ -66,6 +69,11 @@ def main() -> int:
     parser.add_argument("--version", type=str, help="New release version (e.g. v1.20.0) for headless push")
     parser.add_argument("--notes", type=str, help="Release notes text for headless push")
     parser.add_argument("--notes-file", type=Path, help="Path to a text/markdown file containing release notes")
+    parser.add_argument(
+        "--contacts",
+        type=str,
+        help="Comma-separated maintainer names for headless push (e.g. alice,bob)",
+    )
     args = parser.parse_args()
 
     found_cfg = ConfigLocator.find_in_dir(APP_DIR)
@@ -97,6 +105,11 @@ def main() -> int:
                 print(f"[ERROR] Notes file not found: {args.notes_file}", file=sys.stderr)
                 return 1
             notes_text = args.notes_file.read_text(encoding="utf-8")
+        contacts_list = (
+            [item.strip() for item in args.contacts.split(",") if item.strip()]
+            if args.contacts
+            else None
+        )
         return run_headless(
             cfg,
             cfg_error,
@@ -105,6 +118,7 @@ def main() -> int:
             args.action,
             new_version=args.version,
             new_notes=notes_text,
+            contacts=contacts_list,
         )
 
     import tkinter as tk

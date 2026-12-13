@@ -1,4 +1,4 @@
-# Contributing to `<REPO>`
+# Contributing to vera
 
 Thank you for taking the time to contribute.
 

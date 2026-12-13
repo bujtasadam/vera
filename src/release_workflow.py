@@ -25,6 +25,8 @@ class ReleaseWorkflow:
         token: str,
         new_version: str | None = None,
         new_notes: str | None = None,
+        contacts: list[str] | None = None,
+        headless: bool = False,
     ) -> str:
         repo = proj.get("project-name") or proj["projec-name"]
         src_dir = Path(proj["project-loc"])
@@ -85,7 +87,26 @@ class ReleaseWorkflow:
                 i18n=self.i18n,
                 log=self.log,
             )
-            Snapshotter.inject_placeholders(stage_dir, username, repo, self.i18n, self.log)
+
+            from .ui.dialogs import Dialogs
+
+            if contacts:
+                contact_label = Dialogs.format_contact_list(contacts, conjunction="and")
+            elif headless:
+                contact_label = username
+            else:
+                contributors = ChpcSync.list_contributors(username, token, repo, self.i18n, vendor=vendor)
+                contact_label = username
+                if len(contributors) > 1:
+                    picked = Dialogs.ask_multi_select(
+                        self.i18n.t("dlg_contacts_title"),
+                        self.i18n.t("dlg_contacts_msg"),
+                        contributors,
+                        default_selected=username,
+                    )
+                    contact_label = Dialogs.format_contact_list(picked, conjunction="and")
+
+            Snapshotter.inject_placeholders(stage_dir, contact_label, repo, self.i18n, self.log)
 
             ChpcSync.ensure_repo(
                 username,
