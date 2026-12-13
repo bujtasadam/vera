@@ -14,6 +14,7 @@ from src.release_workflow import ReleaseWorkflow
 APP_DIR = Path(__file__).resolve().parent
 LOCALES_DIR = APP_DIR / "locales"
 
+
 def run_headless(
     cfg: ConfigManager,
     cfg_error: Exception | None,
@@ -37,16 +38,16 @@ def run_headless(
 
     try:
         passphrase = os.environ.get("VERA_PASSPHRASE") or getpass.getpass("GPG passphrase: ")
-        gh_user, gh_token = CryptoAuth.decrypt_credentials(Path(proj["project-c"]), passphrase, i18n)
+        username, token = CryptoAuth.decrypt_credentials(Path(proj["project-c"]), passphrase, i18n)
 
         workflow = ReleaseWorkflow(APP_DIR, cfg, i18n, print)
         if action == "pull":
-            workflow.execute_pull(proj, gh_user, gh_token)
+            workflow.execute_pull(proj, username, token)
         else:
             workflow.execute_push(
                 proj,
-                gh_user,
-                gh_token,
+                username,
+                token,
                 new_version=new_version,
                 new_notes=new_notes,
             )
@@ -56,12 +57,13 @@ def run_headless(
 
     return 0
 
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="VERA — Versioned Encrypted Release Automator")
     parser.add_argument("--headless", action="store_true", help="Run without GUI in terminal mode")
     parser.add_argument("--project", type=str, help="Project name for headless mode")
     parser.add_argument("--action", choices=["push", "pull"], default="push", help="Action in headless mode")
-    parser.add_argument("--version", type=str, help="New release version (e.g. v1.13.0) for headless push")
+    parser.add_argument("--version", type=str, help="New release version (e.g. v1.20.0) for headless push")
     parser.add_argument("--notes", type=str, help="Release notes text for headless push")
     parser.add_argument("--notes-file", type=Path, help="Path to a text/markdown file containing release notes")
     args = parser.parse_args()
@@ -75,7 +77,15 @@ def main() -> int:
         except Exception as exc:
             cfg_error = exc
 
-    i18n = I18n(LOCALES_DIR, cfg.get_language())
+    channel = "cli" if args.headless else "ui"
+    i18n = I18n(
+        LOCALES_DIR,
+        saved_lang=cfg.get_language(),
+        channel=channel,
+        dialect=cfg.get_dialect(),
+        style=cfg.get_style(),
+    )
+    cfg.ensure_locale_defaults(i18n.env_defaults)
 
     if args.headless:
         if not args.project:
@@ -104,6 +114,7 @@ def main() -> int:
     VeraApp(root, APP_DIR, cfg, i18n)
     root.mainloop()
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

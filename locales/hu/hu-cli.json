@@ -1,0 +1,9 @@
+{
+  "cli_prompt_passphrase": "GPG mesterjelszó: ",
+  "cli_err_no_cfg": "[HIBA] Nem található config-*.json itt: {dir}",
+  "cli_err_cfg_load": "[HIBA] Sikertelen konfiguráció-betöltés: {err}",
+  "cli_err_proj_missing": "[HIBA] A projekt nem található a konfigurációban: {project}",
+  "cli_err_project_required": "[HIBA] A --project megadása kötelező --headless módban!",
+  "cli_err_notes_missing": "[HIBA] A megadott jegyzetfájl nem található: {path}"
+}
+

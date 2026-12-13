@@ -1,0 +1,9 @@
+{
+  "cli_prompt_passphrase": "GPG passphrase: ",
+  "cli_err_no_cfg": "[ERROR] No config-*.json found in: {dir}",
+  "cli_err_cfg_load": "[ERROR] Failed to load config: {err}",
+  "cli_err_proj_missing": "[ERROR] Project not found in config: {project}",
+  "cli_err_project_required": "[ERROR] --project is required in --headless mode!",
+  "cli_err_notes_missing": "[ERROR] Notes file not found: {path}"
+}
+

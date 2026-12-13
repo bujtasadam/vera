@@ -13,13 +13,25 @@ vera/
 │   │   └── askpass.sh
 │   ├── __init__.py
 │   └── github.json
+├── config_schema/
+│   └── default.json
 ├── doc_clean/
 │   ├── __init__.py
 │   ├── changelog.json
 │   └── readme.json
 ├── locales/
-│   ├── en.json
-│   └── hu.json
+│   ├── en/
+│   │   ├── en-cli.json
+│   │   ├── en-common.json
+│   │   ├── en-dialect.json
+│   │   ├── en-style.json
+│   │   └── en-ui.json
+│   ├── hu/
+│   │   ├── hu-cli.json
+│   │   ├── hu-common.json
+│   │   ├── hu-style.json
+│   │   └── hu-ui.json
+│   └── global.json
 ├── snapshotter/
 │   ├── snapshotter-default.json
 │   └── snapshotter-git.json
@@ -30,6 +42,14 @@ vera/
 │   ├── doc_clean_code/
 │   │   ├── changelog_processor.py
 │   │   └── readme_processor.py
+│   ├── locales_code/
+│   │   ├── drivers/
+│   │   │   └── hu.py
+│   │   ├── __init__.py
+│   │   ├── engine.py
+│   │   ├── env_detect.py
+│   │   ├── formatter.py
+│   │   └── loader.py
 │   ├── ui/
 │   │   ├── __init__.py
 │   │   ├── app_window.py

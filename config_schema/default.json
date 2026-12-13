@@ -1,0 +1,35 @@
+{
+  "root_defaults": {
+    "language": null,
+    "dialect": null,
+    "style": null,
+    "theme": "vera_light",
+    "log_classic": true,
+    "projects": []
+  },
+  "locale_default_keys": [
+    "language",
+    "dialect",
+    "style",
+    "currency",
+    "date_format",
+    "time_format",
+    "clock_mode",
+    "decimal_sep",
+    "thousands_sep"
+  ],
+  "project_key_map": {
+    "name": "projec-name",
+    "loc": "project-loc",
+    "cred_path": "project-c",
+    "code_hosting_platform": "code_hosting_platform",
+    "version_control_system": "version_control_system",
+    "private": "private"
+  },
+  "project_defaults": {
+    "code_hosting_platform": null,
+    "version_control_system": null,
+    "private": false
+  }
+}
+

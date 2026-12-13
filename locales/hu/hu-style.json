@@ -1,0 +1,23 @@
+{
+  "use_driver": true,
+  "styles": {
+    "default": {
+      "overrides": {},
+      "rules": {}
+    },
+    "friendly": {
+      "overrides": {},
+      "rules": {}
+    },
+    "cat": {
+      "overrides": {},
+      "rules": {
+        "replace_suffix": {
+          "from": ".",
+          "to": " MACSKA"
+        }
+      }
+    }
+  }
+}
+

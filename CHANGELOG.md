@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.20.0] - 2026-12-13
+
+- **Layered Localization Engine, Environment Detection & Optional Language Drivers (`locales/`, `config_schema/default.json`, `src/locales_code/`, `src/config_manager.py`, `main.py`):** Split flat locale dictionaries into layered `global`, `common`, channel (`ui`/`cli`), `dialect`, and `style` files with automatic OS locale detection, schema-driven config defaults, and an optional `importlib`-loaded Hungarian `a`/`az` article post-processing driver (`src/locales_code/drivers/hu.py`).
+
 ## [v1.19.0] - 2026-12-13
 
 - **Data-Driven Snapshotter & Tree Exclusions (`snapshotter/`, `src/snapshotter.py`, `src/tree_generator.py`, `src/release_workflow.py`):** Moved hardcoded `.git`, secret, and internal config exclusion rules into declarative `snapshotter-default.json` and `snapshotter-<vcs>.json` specifications with optional per-project `.veraignore` support.
