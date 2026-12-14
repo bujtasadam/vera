@@ -39,6 +39,7 @@
   "chpc_no_specs": "No specification (.json) files found in: {dir}",
   "chpc_missing_driver": "Missing driver module: {module}",
   "chpc_no_driver_cls": "Module '{module}' does not define required class '{cls}'.",
-  "cs_file_added": "[+] Added community standard file to staging: {path}"
+  "cs_file_added": "[+] Added community standard file to staging: {path}",
+  "log_llms_generated": "[+] Generated AI-first project map: {file}"
 }
 

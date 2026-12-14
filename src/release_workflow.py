@@ -4,6 +4,7 @@ import tempfile
 from typing import Callable
 
 from .chpc_sync import ChpcSync
+from .doc_clean_code.llms_generator import LlmsGenerator
 from .community_standards import CommunityStandards
 from .config_locator import ConfigLocator
 from .config_manager import ConfigManager
@@ -107,6 +108,9 @@ class ReleaseWorkflow:
                     contact_label = Dialogs.format_contact_list(picked, conjunction="and")
 
             Snapshotter.inject_placeholders(stage_dir, contact_label, repo, self.i18n, self.log)
+            llms_file = LlmsGenerator.generate(stage_dir, repo, version=ver, vcs=vcs)
+            shutil.copy2(llms_file, work_dir / llms_file.name)
+            self.log(self.i18n.t("log_llms_generated", file=llms_file.name))
 
             ChpcSync.ensure_repo(
                 username,

@@ -39,6 +39,7 @@
   "chpc_no_specs": "Nem található egyetlen specifikációs (.json) fájl sem itt: {dir}",
   "chpc_missing_driver": "Hiányzó driver modul: {module}",
   "chpc_no_driver_cls": "A '{module}' modul nem tartalmazza a kötelező '{cls}' osztályt.",
-  "cs_file_added": "[+] Közösségi szabványfájl hozzáadva a staginghez: {path}"
+  "cs_file_added": "[+] Közösségi szabványfájl hozzáadva a staginghez: {path}",
+  "log_llms_generated": "[+] AI-barát projekttérkép legenerálva: {file}"
 }
 

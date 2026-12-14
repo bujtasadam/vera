@@ -1,0 +1,18 @@
+{
+  "target_file": "llms.txt",
+  "summary": "Zero-dependency Python desktop and CLI release automator for versioned snapshot folders, encrypted GPG credentials, automated CHANGELOG.md management, and data-driven VCS/platform plugins.",
+  "agent_quick_rules": [
+    "Always run headless commands from the latest version snapshot directory (where the active config-*.json resides).",
+    "Set VERA_PASSPHRASE in the environment before running --headless to avoid interactive GPG prompts.",
+    "Set \"language\": \"ai\" and \"style\": \"kv\" (or \"compact\") in config-*.json for minimal token output.",
+    "Never modify files inside snapshotter/ or doc_clean/ unless adding new global rules; use per-project .veraignore for local exclusions."
+  ],
+  "sections": {
+    "overview": "Overview & Quick Rules",
+    "cli": "Headless CLI Reference",
+    "config": "Configuration Schema (config-*.json)",
+    "plugins": "Available Drivers, Themes & Locales",
+    "structure": "Repository Structure"
+  }
+}
+

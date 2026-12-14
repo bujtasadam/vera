@@ -90,6 +90,7 @@ vera/
 ├── doc_clean/
 │   ├── __init__.py
 │   ├── changelog.json
+│   ├── llms.json
 │   └── readme.json
 ├── ISSUE_TEMPLATE/
 │   ├── bug_report.md
@@ -118,7 +119,9 @@ vera/
 │   │   ├── __init__.py
 │   │   └── github_sync.py
 │   ├── doc_clean_code/
+│   │   ├── __init__.py
 │   │   ├── changelog_processor.py
+│   │   ├── llms_generator.py
 │   │   └── readme_processor.py
 │   ├── locales_code/
 │   │   ├── drivers/

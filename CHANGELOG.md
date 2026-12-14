@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.23.0] - 2026-12-14
+
+- **AI-First `llms.txt` Generator (`doc_clean/llms.json`, `src/doc_clean_code/llms_generator.py`, `src/release_workflow.py`):** Added automated generation of a standardized, agent-friendly `llms.txt` project map on every release, extracting live CLI flags via AST introspection alongside config schemas, available plugins/themes/locales, and repository structure.
+
 ## [v1.22.2] - 2026-12-14
 
 - Updated README.md to reflect the modular data-driven architecture, CLI flags, themes, and customization options.
