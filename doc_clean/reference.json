@@ -1,0 +1,27 @@
+{
+  "target_file": "docs/REFERENCE.md",
+  "title": "# Auto-Generated Technical Reference",
+  "intro": "This document is automatically generated during release from `main.py` (`argparse`) and `config_schema/default.json`.",
+  "cli_section": "## Headless CLI Flags (`main.py`)",
+  "config_root_section": "## Configuration Root Keys (`config-*.json`)",
+  "config_project_section": "## Project Entry Keys (`projects[]`)",
+  "required_cli_flags": ["--headless", "--project"],
+  "required_project_keys": ["name", "loc", "cred_path"],
+  "root_key_descriptions": {
+    "language": "Active locale code (e.g. `hu`, `en`, `ai`) or `null` for OS auto-detect.",
+    "dialect": "Regional dialect override (e.g. `hu_HU`, `en_GB`) or `default`.",
+    "style": "Tone/style preset (e.g. `default`, `friendly`, `cat`, `compact`, `kv`).",
+    "theme": "Active Tcl/ttk theme stem from `themes/` (e.g. `vera_light`, `vera_dark`).",
+    "log_classic": "When `true`, keeps the operation log in classic dark terminal colors.",
+    "projects": "List of managed project definitions."
+  },
+  "project_key_descriptions": {
+    "name": "Project and remote repository identifier.",
+    "loc": "Local filesystem path to the active project or latest version snapshot.",
+    "cred_path": "Path to the AES-256 GPG-encrypted credentials file (`.credentials.gpg`).",
+    "code_hosting_platform": "Target hosting provider matching `code_hosting_platform/<vendor>.json`.",
+    "version_control_system": "Target VCS driver matching `version_control_system/<vcs>.json`.",
+    "private": "Creates the remote repository as private when `true`."
+  }
+}
+

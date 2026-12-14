@@ -5,6 +5,7 @@ from typing import Callable
 
 from .chpc_sync import ChpcSync
 from .doc_clean_code.llms_generator import LlmsGenerator
+from .doc_clean_code.reference_generator import ReferenceGenerator
 from .community_standards import CommunityStandards
 from .config_locator import ConfigLocator
 from .config_manager import ConfigManager
@@ -109,6 +110,11 @@ class ReleaseWorkflow:
 
             Snapshotter.inject_placeholders(stage_dir, contact_label, repo, self.i18n, self.log)
             llms_file = LlmsGenerator.generate(stage_dir, repo, version=ver, vcs=vcs)
+            ref_file = ReferenceGenerator.generate(stage_dir)
+            work_ref = work_dir / ref_file.relative_to(stage_dir)
+            work_ref.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ref_file, work_ref)
+            self.log(self.i18n.t("log_ref_generated", file=str(ref_file.relative_to(stage_dir))))
             shutil.copy2(llms_file, work_dir / llms_file.name)
             self.log(self.i18n.t("log_llms_generated", file=llms_file.name))
 

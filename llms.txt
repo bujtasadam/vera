@@ -1,4 +1,4 @@
-# vera (v1.24.0)
+# vera (v1.25.0)
 
 > Zero-dependency Python desktop and CLI release automator for versioned snapshot folders, encrypted GPG credentials, automated CHANGELOG.md management, and data-driven VCS/platform plugins.
 
@@ -67,11 +67,13 @@ vera/
 │   ├── __init__.py
 │   ├── changelog.json
 │   ├── llms.json
-│   └── readme.json
+│   ├── readme.json
+│   └── reference.json
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── CLI.md
 │   ├── LOCALIZATION.md
+│   ├── reference.json
 │   └── THEMES.md
 ├── ISSUE_TEMPLATE/
 │   ├── bug_report.md
@@ -103,7 +105,8 @@ vera/
 │   │   ├── __init__.py
 │   │   ├── changelog_processor.py
 │   │   ├── llms_generator.py
-│   │   └── readme_processor.py
+│   │   ├── readme_processor.py
+│   │   └── reference_generator.py
 │   ├── locales_code/
 │   │   ├── drivers/
 │   │   │   ├── ai.py

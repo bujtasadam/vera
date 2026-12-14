@@ -35,6 +35,7 @@ printf '%s\n' "$GPG_PASSPHRASE" | python3 main.py \
 - **[Layered Localization & AI Profile](docs/LOCALIZATION.md)** — Cascading dictionaries, optional drivers, and low-token `ai` modes (`compact` / `kv`).
 - **[Architecture Overview](docs/ARCHITECTURE.md)** — Data-driven module map and release pipeline diagrams.
 - **[AI Agent Map (`llms.txt`)](llms.txt)** — Auto-generated single-file context map for LLM agents.
+- **[Auto-Generated Technical Reference](docs/REFERENCE.md)** — Live CLI flags and configuration schema tables generated from source.
 
 ## Project Structure
 
@@ -63,11 +64,13 @@ vera/
 │   ├── __init__.py
 │   ├── changelog.json
 │   ├── llms.json
-│   └── readme.json
+│   ├── readme.json
+│   └── reference.json
 ├── docs/
 │   ├── ARCHITECTURE.md
 │   ├── CLI.md
 │   ├── LOCALIZATION.md
+│   ├── reference.json
 │   └── THEMES.md
 ├── ISSUE_TEMPLATE/
 │   ├── bug_report.md
@@ -99,7 +102,8 @@ vera/
 │   │   ├── __init__.py
 │   │   ├── changelog_processor.py
 │   │   ├── llms_generator.py
-│   │   └── readme_processor.py
+│   │   ├── readme_processor.py
+│   │   └── reference_generator.py
 │   ├── locales_code/
 │   │   ├── drivers/
 │   │   │   ├── ai.py

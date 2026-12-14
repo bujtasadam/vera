@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.25.0] - 2026-12-14
+
+- **Auto-Reference Documentation Engine (`doc_clean/reference.json`, `src/doc_clean_code/reference_generator.py`, `src/release_workflow.py`, `docs/REFERENCE.md`):** Added automated generation of Markdown reference tables from `main.py` `argparse` definitions and `config_schema/default.json` on every release, with inline marker updates for `docs/CLI.md` and `docs/ARCHITECTURE.md`.
+
 ## [v1.24.0] - 2026-12-14
 
 - **Diátaxis Documentation Suite & Mermaid Diagrams (`docs/`, `README.md`):** Reorganized project documentation into dedicated guides (`docs/CLI.md`, `docs/THEMES.md`, `docs/LOCALIZATION.md`, `docs/ARCHITECTURE.md`) with Mermaid architecture and sequence diagrams, streamlining `README.md` as a concise entry point.
