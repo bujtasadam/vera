@@ -1,4 +1,4 @@
-# vera (v1.23.0)
+# vera (v1.23.1)
 
 > Zero-dependency Python desktop and CLI release automator for versioned snapshot folders, encrypted GPG credentials, automated CHANGELOG.md management, and data-driven VCS/platform plugins.
 
@@ -8,6 +8,7 @@
 - Set VERA_PASSPHRASE in the environment before running --headless to avoid interactive GPG prompts.
 - Set "language": "ai" and "style": "kv" (or "compact") in config-*.json for minimal token output.
 - Never modify files inside snapshotter/ or doc_clean/ unless adding new global rules; use per-project .veraignore for local exclusions.
+- Prefer --passphrase-stdin (piped from a secret manager or subprocess stdin) or --passphrase-file (chmod 600) over VERA_PASSPHRASE so secrets stay out of process environments.
 
 ## Headless CLI Reference
 
@@ -20,10 +21,12 @@ VERA_PASSPHRASE="<passphrase>" python3 main.py --headless --project <name> --act
 | `--headless` | Run without GUI in terminal mode |
 | `--project` | Project name for headless mode |
 | `--action` | Action in headless mode [choices: push, pull] |
-| `--version` | New release version (e.g. v1.20.0) for headless push |
+| `--version` | New release version (e.g. v1.23.1) for headless push |
 | `--notes` | Release notes text for headless push |
 | `--notes-file` | Path to a text/markdown file containing release notes |
 | `--contacts` | Comma-separated maintainer names for headless push (e.g. alice,bob) |
+| `--passphrase-stdin` | Read GPG passphrase from standard input (recommended for automation) |
+| `--passphrase-file` | Read GPG passphrase from a restricted-permission file |
 
 ## Configuration Schema (config-*.json)
 
@@ -144,6 +147,7 @@ vera/
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── llms.txt
 ├── main.py
 ├── placeholders.json
 ├── PULL_REQUEST_TEMPLATE.md

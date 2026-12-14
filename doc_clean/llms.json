@@ -5,7 +5,8 @@
     "Always run headless commands from the latest version snapshot directory (where the active config-*.json resides).",
     "Set VERA_PASSPHRASE in the environment before running --headless to avoid interactive GPG prompts.",
     "Set \"language\": \"ai\" and \"style\": \"kv\" (or \"compact\") in config-*.json for minimal token output.",
-    "Never modify files inside snapshotter/ or doc_clean/ unless adding new global rules; use per-project .veraignore for local exclusions."
+    "Never modify files inside snapshotter/ or doc_clean/ unless adding new global rules; use per-project .veraignore for local exclusions.",
+    "Prefer --passphrase-stdin (piped from a secret manager or subprocess stdin) or --passphrase-file (chmod 600) over VERA_PASSPHRASE so secrets stay out of process environments."
   ],
   "sections": {
     "overview": "Overview & Quick Rules",

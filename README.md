@@ -171,6 +171,7 @@ vera/
 ├── CODE_OF_CONDUCT.md
 ├── CONTRIBUTING.md
 ├── LICENSE
+├── llms.txt
 ├── main.py
 ├── placeholders.json
 ├── PULL_REQUEST_TEMPLATE.md

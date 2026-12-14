@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.23.1] - 2026-12-14
+
+- **Safer Headless Passphrase Input (`main.py`, `doc_clean/llms.json`):** Added `--passphrase-stdin` and `--passphrase-file` flags for headless automation so AI agents and scripts can pass GPG passphrases without exposing them in process environment variables, and updated `llms.txt` guidance accordingly.
+
 ## [v1.23.0] - 2026-12-14
 
 - **AI-First `llms.txt` Generator (`doc_clean/llms.json`, `src/doc_clean_code/llms_generator.py`, `src/release_workflow.py`):** Added automated generation of a standardized, agent-friendly `llms.txt` project map on every release, extracting live CLI flags via AST introspection alongside config schemas, available plugins/themes/locales, and repository structure.

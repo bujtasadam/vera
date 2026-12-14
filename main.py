@@ -15,12 +15,26 @@ APP_DIR = Path(__file__).resolve().parent
 LOCALES_DIR = APP_DIR / "locales"
 
 
+def _resolve_headless_passphrase(args: argparse.Namespace) -> str:
+    if args.passphrase_stdin:
+        return sys.stdin.readline().rstrip("\r\n")
+    if args.passphrase_file:
+        if not args.passphrase_file.exists():
+            raise FileNotFoundError(f"Passphrase file not found: {args.passphrase_file}")
+        return args.passphrase_file.read_text(encoding="utf-8").splitlines()[0].rstrip("\r\n")
+    env_pw = os.environ.get("VERA_PASSPHRASE")
+    if env_pw:
+        return env_pw
+    return getpass.getpass("GPG passphrase: ")
+
+
 def run_headless(
     cfg: ConfigManager,
     cfg_error: Exception | None,
     i18n: I18n,
     project_name: str,
     action: str,
+    passphrase: str,
     new_version: str | None = None,
     new_notes: str | None = None,
     contacts: list[str] | None = None,
@@ -38,7 +52,6 @@ def run_headless(
         return 1
 
     try:
-        passphrase = os.environ.get("VERA_PASSPHRASE") or getpass.getpass("GPG passphrase: ")
         username, token = CryptoAuth.decrypt_credentials(Path(proj["project-c"]), passphrase, i18n)
 
         workflow = ReleaseWorkflow(APP_DIR, cfg, i18n, print)
@@ -66,13 +79,23 @@ def main() -> int:
     parser.add_argument("--headless", action="store_true", help="Run without GUI in terminal mode")
     parser.add_argument("--project", type=str, help="Project name for headless mode")
     parser.add_argument("--action", choices=["push", "pull"], default="push", help="Action in headless mode")
-    parser.add_argument("--version", type=str, help="New release version (e.g. v1.20.0) for headless push")
+    parser.add_argument("--version", type=str, help="New release version (e.g. v1.23.1) for headless push")
     parser.add_argument("--notes", type=str, help="Release notes text for headless push")
     parser.add_argument("--notes-file", type=Path, help="Path to a text/markdown file containing release notes")
     parser.add_argument(
         "--contacts",
         type=str,
         help="Comma-separated maintainer names for headless push (e.g. alice,bob)",
+    )
+    parser.add_argument(
+        "--passphrase-stdin",
+        action="store_true",
+        help="Read GPG passphrase from standard input (recommended for automation)",
+    )
+    parser.add_argument(
+        "--passphrase-file",
+        type=Path,
+        help="Read GPG passphrase from a restricted-permission file",
     )
     args = parser.parse_args()
 
@@ -99,23 +122,33 @@ def main() -> int:
         if not args.project:
             print("[ERROR] --project is required in --headless mode!", file=sys.stderr)
             return 1
+
         notes_text = args.notes
         if args.notes_file:
             if not args.notes_file.exists():
                 print(f"[ERROR] Notes file not found: {args.notes_file}", file=sys.stderr)
                 return 1
             notes_text = args.notes_file.read_text(encoding="utf-8")
+
         contacts_list = (
             [item.strip() for item in args.contacts.split(",") if item.strip()]
             if args.contacts
             else None
         )
+
+        try:
+            passphrase = _resolve_headless_passphrase(args)
+        except Exception as exc:
+            print(f"[ERROR] {exc}", file=sys.stderr)
+            return 1
+
         return run_headless(
             cfg,
             cfg_error,
             i18n,
             args.project,
             args.action,
+            passphrase=passphrase,
             new_version=args.version,
             new_notes=notes_text,
             contacts=contacts_list,
