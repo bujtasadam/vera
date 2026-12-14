@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.22.2] - 2026-12-14
+
+- Updated README.md to reflect the modular data-driven architecture, CLI flags, themes, and customization options.
+
 ## [v1.22.1] - 2026-12-13
 
 - **Community Standards Placeholders & Maintainer Selection (`community_standards/templates/`, `src/release_workflow.py`, `src/ui/dialogs.py`, `src/code_hosting_platform_code/github_sync.py`, `src/chpc_sync.py`, `main.py`):** Removed protective backticks around `<USER>` and `<REPO>` in community standard templates, added contributor lookup with a multi-select checkbox dialog (`a, b and c` formatting) when multiple contributors exist, and added `--contacts` support for headless CLI pushes.

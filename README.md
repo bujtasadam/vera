@@ -1,10 +1,71 @@
 # VERA — Versioned Encrypted Release Automator
 
-<!-- CURRENT_VERSION: v1.12.0 -->
+VERA is a zero-dependency Python desktop and CLI tool designed for solo and home developers who manage project versions in side-by-side folders (`v1-0-0`, `v1-1-0`, ...) and want safe, reproducible releases without complex CI/CD setups.
 
-**VERA** (*Versioned Encrypted Release Automator*) is a lightweight, zero-dependency Python tool for Linux that automates GitHub repository creation, local immutable version snapshotting, placeholder injection, and changelog-driven releases using GPG-encrypted credentials.
+## Features
+
+- **Versioned Snapshot Releases:** Automatically creates or updates clean version snapshot folders (`vX-Y-Z`), injects `<USER>`, `<REPO>`, and `<PROJECT_STRUCTURE>` placeholders, and syncs releases via modular VCS and hosting platform drivers.
+- **Automated Changelog Management:** Extracts legacy release notes from `README.md` when present and merges entries into a semantically sorted `CHANGELOG.md` (`v1.10.0` > `v1.9.0`), with inline release note entry in the UI and CLI.
+- **Encrypted Credential Storage:** Stores repository credentials in AES-256 GPG-encrypted `.credentials.gpg` files with double-entry confirmation on setup and short-lived, cross-platform `GIT_ASKPASS` helpers (`.sh` and `.bat`).
+- **Safe Remote Sync:** Uses `--force-with-lease`, checks whether the remote branch is ahead (`HEAD..origin/main`), and prevents silent tag overwrites on differing commits.
+- **Built-In Secret & Ignore Filtering:** Automatically excludes sensitive files (`.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.credentials.gpg`, `config*.json`) using declarative `snapshotter/*.json` rules and optional per-project `.veraignore` files.
+- **Community Standards Automation:** Populates missing repository health files (`CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md`, `ACCESSIBILITY.md`, `PULL_REQUEST_TEMPLATE.md`, and `ISSUE_TEMPLATE/`) with automatic maintainer resolution.
+- **Layered Localization & AI Mode:** Supports environment locale detection, layered dictionaries (`global`, `common`, `ui`/`cli`, `dialect`, `style`), optional language drivers (`hu` article agreement), and a token-efficient `ai` locale (`compact` and `kv` modes).
+- **Sandboxed Tcl/ttk Themes:** Includes `vera_light` and `vera_dark` themes, safe sandbox validation for custom `.tcl` themes in `themes/`, themed modal dialogs, and a `Classic: ON/OFF` operation log toggle.
+- **Headless CLI Mode:** Supports full terminal and automation workflows with `--headless`, `--project`, `--action`, `--version`, `--notes`, `--notes-file`, and `--contacts`.
+
+## Requirements
+
+- **Python:** 3.10+ (standard library only — `tkinter`, `json`, `urllib`, `importlib`, `subprocess`)
+- **System Tools:** `git` and `gpg` available in `PATH`
+
+## Quick Start
+
+### GUI Mode
+
+```bash
+python3 main.py
+```
+
+1. On first launch, import an existing `config-*.json` or create a new configuration and add your first project (`project-name`, `project-loc`, `project-c`, hosting platform, VCS, and visibility).
+2. Enter your repository username, Personal Access Token (confirmed twice), and GPG master passphrase (confirmed twice).
+3. Optionally enter a new version (e.g., `v1.23.0`) and release notes in the bottom panel, then click **Create / Push Release**.
+
+### Headless CLI Mode
+
+```bash
+VERA_PASSPHRASE="your-gpg-passphrase" python3 main.py \
+  --headless \
+  --project vera \
+  --action push \
+  --version v1.23.0 \
+  --notes-file release_notes.txt \
+  --contacts alice,bob
+```
+
+Pull remote changes in headless mode:
+
+```bash
+VERA_PASSPHRASE="your-gpg-passphrase" python3 main.py \
+  --headless \
+  --project vera \
+  --action pull
+```
+
+## Customization
+
+- **Custom Themes (`themes/`):** Drop valid `ttk` `.tcl` theme files (defining `ttk::style theme create <filename>`) into `themes/`. VERA validates them in an isolated Tcl sandbox before loading.
+- **Per-Project Ignores (`.veraignore`):** Place a `.veraignore` file in your project root using gitignore-style filename patterns (one per line, `#` for comments) to exclude extra local files from snapshots and `<PROJECT_STRUCTURE>`.
+- **Placeholders (`placeholders.json`):** Customize file patterns and mappings for `<USER>`, `<REPO>`, and `<PROJECT_STRUCTURE>`. Wrap placeholders in backticks or prefix with `\` to keep them literal.
+- **AI Locale Profile:** Set `"language": "ai"` and `"style": "compact"` (or `"kv"`) in `config-*.json` for low-token output suited for LLM agents.
+
+## Security Notes
+
+- **Sensitive File Exclusions:** VERA excludes `config*.json`, `.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, and `*.credentials.gpg` during snapshotting and staging builds, though maintaining a project-level `.gitignore` is still recommended.
+- **Headless Passphrase Handling:** `VERA_PASSPHRASE` avoids interactive GPG prompts in automation; ensure environment variables are scoped securely on shared systems.
 
 ## Project Structure
+
 ```text
 vera/
 ├── code_hosting_platform/
@@ -114,30 +175,11 @@ vera/
 └── SECURITY.md
 ```
 
-## Features
-- **Modular Architecture:** Separated into configuration, GPG cryptography, HTML error viewer, README parsing, directory snapshotting, Git/GitHub API sync, localization (`i18n`), and Tkinter GUI modules.
-- **Full Multi-Language Support (`en` / `hu`):** Auto-detects system locale on first run, stores all UI and backend log messages in `locales/*.json`, and allows instant switching via the HUD button.
-- **GPG-Encrypted Credentials (`project-c`):** Stores GitHub usernames and Personal Access Tokens encrypted with AES-256 via `gpg`. Passes secrets to `git` through ephemeral `GIT_ASKPASS` scripts without touching disk in plaintext.
-- **Immutable Version Snapshots:** Reads `CURRENT_VERSION` from `README.md` (e.g., `v1.3.0` -> `v1.4.0`) and creates a sibling snapshot directory (`v1-4-0`) while preserving all previous working versions intact.
-- **Dynamic Placeholder & License Injection:** Automatically replaces `bujtasadam`, `<USR>`, and `vera` placeholders in `*.user.js` and `LICENSE` files before pushing.
-- **Automated Repo Creation & Changelog Commits:** Creates the public GitHub repository via REST API if missing, extracts the latest version section from `README.md` as the commit message, pushes changes, and tags the release.
-- **GUI & Headless CLI Support:** Run interactively with Tkinter (`python3 main.py`) or automate via CLI (`python3 main.py --headless --project clara`).
-
-## Requirements
-- **Python 3.10+** (includes `tkinter` by default on Windows; on Linux install `python3-tk` if missing)
-- **Linux:** `git` and `gpg`
-- **Windows:** [Git for Windows](https://git-scm.com) (includes both `git.exe` and `gpg.exe` — ensure `usr\bin` is in your system `PATH`, or install [Gpg4win](https://gpg4win.org))
-
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md) for the full release history.
 
-## Security Notes
-
-- **Sensitive Files:** VERA automatically excludes `config*.json`, `.env*`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, and `*.credentials.gpg` during snapshotting, though maintaining a project-level `.gitignore` is still recommended.
-- **Headless Automation:** In CI/headless mode, setting `VERA_PASSPHRASE` bypasses interactive GPG prompts; ensure environment variables are scoped securely, as process environments may be visible to same-user processes on shared systems.
-
 ## License
-Distributed under the MIT License. See `LICENSE` for more information.
 
+This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
 
