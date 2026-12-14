@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.24.0] - 2026-12-14
+
+- **Diátaxis Documentation Suite & Mermaid Diagrams (`docs/`, `README.md`):** Reorganized project documentation into dedicated guides (`docs/CLI.md`, `docs/THEMES.md`, `docs/LOCALIZATION.md`, `docs/ARCHITECTURE.md`) with Mermaid architecture and sequence diagrams, streamlining `README.md` as a concise entry point.
+
 ## [v1.23.1] - 2026-12-14
 
 - **Safer Headless Passphrase Input (`main.py`, `doc_clean/llms.json`):** Added `--passphrase-stdin` and `--passphrase-file` flags for headless automation so AI agents and scripts can pass GPG passphrases without exposing them in process environment variables, and updated `llms.txt` guidance accordingly.
