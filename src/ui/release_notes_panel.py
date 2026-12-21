@@ -22,11 +22,15 @@ class ReleaseNotesPanel(ttk.LabelFrame):
 
         self.notes_text = tk.Text(self, height=4, font=("Monospace", 9), relief=tk.SOLID, borderwidth=1)
         self.notes_text.pack(fill=tk.X)
+        self.pre_push_var = tk.BooleanVar(value=False)
+        self.chk_pre_push = ttk.Checkbutton(self, variable=self.pre_push_var)
+        self.chk_pre_push.pack(anchor=tk.W, pady=(4, 0))
 
     def apply_texts(self, i18n: I18n) -> None:
         self.config(text=i18n.t("frame_new_release"))
         self.lbl_new_ver.config(text=i18n.t("lbl_new_ver"))
         self.lbl_notes_hint.config(text=i18n.t("lbl_notes_hint"))
+        self.chk_pre_push.config(text=i18n.t("chk_pre_push_checks"))
 
     def apply_theme_colors(self, colors: dict[str, str]) -> None:
         self.notes_text.config(

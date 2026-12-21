@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+- **Optional Pre-Push Checks (`src/pre_push_checks.py`, `src/release_workflow.py`):** Configurable checks before push (Python syntax, JSON validity, custom commands), off by default, legacy mode unchanged. Motivated by a silent syntax error breaking a website sign-in.
+
 ## [v1.25.0] - 2026-12-14
 
 - **Auto-Reference Documentation Engine (`doc_clean/reference.json`, `src/doc_clean_code/reference_generator.py`, `src/release_workflow.py`, `docs/REFERENCE.md`):** Added automated generation of Markdown reference tables from `main.py` `argparse` definitions and `config_schema/default.json` on every release, with inline marker updates for `docs/CLI.md` and `docs/ARCHITECTURE.md`.

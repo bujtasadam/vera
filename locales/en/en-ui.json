@@ -64,6 +64,6 @@
   "btn_log_classic_on": "Classic: ON",
   "btn_log_classic_off": "Classic: OFF",
   "dlg_contacts_title": "Select maintainers",
-  "dlg_contacts_msg": "Select the maintainers to list in the documentation:"
+  "dlg_contacts_msg": "Select the maintainers to list in the documentation:",
+  "chk_pre_push_checks": "Run checks before push"
 }
-

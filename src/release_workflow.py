@@ -12,6 +12,7 @@ from .config_manager import ConfigManager
 from .doc_clean_code.changelog_processor import ChangelogProcessor
 from .i18n import I18n
 from .snapshotter import Snapshotter
+from .pre_push_checks import run_checks
 
 class ReleaseWorkflow:
     def __init__(self, app_dir: Path, cfg: ConfigManager, i18n: I18n, log: Callable[[str], None]):
@@ -36,6 +37,12 @@ class ReleaseWorkflow:
         vcs = proj.get("version_control_system")
         is_private = bool(proj.get("private", False))
 
+        checks = proj.get("pre_push_checks") or []
+        if checks:
+            errors = run_checks(src_dir, checks)
+            if errors:
+                raise RuntimeError("Pre-push checks failed:\n" + "\n".join(errors))
+            self.log("Pre-push checks passed")
         plan = ChangelogProcessor.preview_plan(src_dir)
         if plan["needs_creation"]:
             self.log(self.i18n.t("log_cl_created", count=plan["extracted_count"]))

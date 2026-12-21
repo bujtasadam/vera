@@ -76,6 +76,7 @@ def run_headless(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="VERA — Versioned Encrypted Release Automator")
+    parser.add_argument("--pre-push-checks", action="store_true", help="Run optional pre-push checks before push")
     parser.add_argument("--headless", action="store_true", help="Run without GUI in terminal mode")
     parser.add_argument("--project", type=str, help="Project name for headless mode")
     parser.add_argument("--action", choices=["push", "pull"], default="push", help="Action in headless mode")
