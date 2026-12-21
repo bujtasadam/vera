@@ -146,6 +146,8 @@ class VeraApp:
             return
 
         try:
+            if self.notes_panel.pre_push_var.get() and not proj.get("pre_push_checks"):
+                proj = dict(proj, pre_push_checks=[{"type": "python-syntax"}, {"type": "json-valid"}])
             ver = self.workflow.execute_push(proj, creds[0], creds[1], new_version=new_ver, new_notes=new_notes)
             self.notes_panel.clear()
             self._on_select()

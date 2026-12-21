@@ -41,6 +41,6 @@
   "chpc_no_driver_cls": "A '{module}' modul nem tartalmazza a kötelező '{cls}' osztályt.",
   "cs_file_added": "[+] Közösségi szabványfájl hozzáadva a staginghez: {path}",
   "log_llms_generated": "[+] AI-barát projekttérkép legenerálva: {file}",
-  "log_ref_generated": "[+] Technikai referencia legenerálva: {file}"
+  "log_ref_generated": "[+] Technikai referencia legenerálva: {file}",
+  "chk_pre_push_checks": "Ellenőrzés push előtt"
 }
-

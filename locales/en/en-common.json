@@ -41,6 +41,6 @@
   "chpc_no_driver_cls": "Module '{module}' does not define required class '{cls}'.",
   "cs_file_added": "[+] Added community standard file to staging: {path}",
   "log_llms_generated": "[+] Generated AI-first project map: {file}",
-  "log_ref_generated": "[+] Generated technical reference: {file}"
+  "log_ref_generated": "[+] Generated technical reference: {file}",
+  "chk_pre_push_checks": "Run checks before push"
 }
-

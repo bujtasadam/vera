@@ -64,6 +64,6 @@
   "btn_log_classic_on": "Classic: ON",
   "btn_log_classic_off": "Classic: OFF",
   "dlg_contacts_title": "Kapcsolattartók kiválasztása",
-  "dlg_contacts_msg": "Jelöld ki a dokumentációban szereplő kapcsolattartókat:"
+  "dlg_contacts_msg": "Jelöld ki a dokumentációban szereplő kapcsolattartókat:",
+  "chk_pre_push_checks": "Ellenőrzés push előtt"
 }
-
